@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>관리자 · 곡 업로드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+  <div class="admin-wrap">
+    <header class="admin-head">
+      <h1>관리자</h1>
+      <a class="btn btn-ghost btn-sm" href="./">사이트로 돌아가기</a>
+    </header>
+
+    <section class="panel-card" id="connectCard">
+      <h2>GitHub 연결</h2>
+      <p class="muted">이 사이트 저장소에 쓰기 권한이 있는 GitHub 토큰으로 연결해야 곡을 올릴 수 있습니다. 토큰은 이 브라우저에서 GitHub API를 호출할 때만 사용되고 다른 곳으로 전송되지 않습니다.</p>
+      <form id="connectForm" class="form-grid">
+        <label>저장소 소유자 (owner)<input class="input" name="owner" required autocomplete="off"></label>
+        <label>저장소 이름 (repo)<input class="input" name="repo" required autocomplete="off"></label>
+        <label>브랜치<input class="input" name="branch" required value="main" autocomplete="off"></label>
+        <label>토큰<input class="input" name="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label>
+        <label class="check span2"><input type="checkbox" name="remember"> 이 브라우저에 토큰 기억하기 (공용 컴퓨터에서는 체크하지 마세요)</label>
+        <div class="span2 row"><button class="btn btn-primary" type="submit">연결</button><span class="status" id="connectStatus"></span></div>
+      </form>
+      <details class="guide">
+        <summary>토큰은 어떻게 만드나요?</summary>
+        <ol>
+          <li>GitHub → Settings → Developer settings → <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained tokens → Generate new token</a></li>
+          <li>Repository access: <b>Only select repositories</b> → 이 사이트 저장소만 선택</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+          <li>만들어진 <code>github_pat_...</code> 값을 위 칸에 붙여 넣습니다.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div id="adminMain" hidden>
+      <div class="connected">
+        <span>연결됨: <b id="connLabel"></b></span>
+        <button class="btn btn-ghost btn-sm" id="btnDisconnect" type="button">연결 해제</button>
+      </div>
+
+      <section class="panel-card">
+        <h2 id="trackFormTitle">곡 업로드</h2>
+        <p class="muted">저장하면 GitHub 저장소에 커밋되고, 1~2분 뒤 사이트에 반영됩니다.</p>
+        <form id="trackForm" class="form-grid">
+          <label class="span2">곡 제목<input class="input" name="title" required maxlength="120"></label>
+          <div class="field span2">작곡가 (여러 명 선택 가능)
+            <div class="chips-select" id="trackArtists"></div>
+            <span class="help" id="noArtistHelp" hidden>먼저 아래에서 작곡가를 추가해 주세요.</span>
+          </div>
+          <label>연도<input class="input" name="year" type="number" min="1950" max="2100" required></label>
+          <label>발매/업로드 날짜<input class="input" name="date" type="date"></label>
+          <label class="span2">곡 소개 (선택)<textarea class="input" name="description" maxlength="2000" placeholder="곡에 대한 설명, 크레딧 등"></textarea></label>
+          <label>오디오 파일
+            <input class="input" name="audio" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac">
+            <span class="help" id="audioInfo">MP3(320kbps 이하)를 권장합니다. 파일 하나는 최대 95MB입니다.</span>
+          </label>
+          <label>커버 이미지 (선택)
+            <input class="input" name="cover" type="file" accept="image/*">
+            <span class="preview" id="coverPreview"></span>
+          </label>
+          <div class="span2 row">
+            <button class="btn btn-primary" type="submit" id="trackSubmit">업로드</button>
+            <button class="btn btn-ghost" type="button" id="trackCancel" hidden>수정 취소</button>
+            <span class="status" id="trackStatus"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel-card">
+        <h2 id="artistFormTitle">작곡가 추가</h2>
+        <form id="artistForm" class="form-grid">
+          <label>이름<input class="input" name="name" required maxlength="60"></label>
+          <label>프로필 이미지 (선택)
+            <input class="input" name="image" type="file" accept="image/*">
+            <span class="preview" id="imagePreview"></span>
+          </label>
+          <label class="span2">소개 (선택)<textarea class="input" name="bio" maxlength="2000" placeholder="장르, 사용하는 DAW, 한마디 등"></textarea></label>
+          <label class="span2">링크 (선택, 한 줄에 하나씩)<textarea class="input" name="links" placeholder="https://soundcloud.com/...&#10;https://instagram.com/..."></textarea></label>
+          <div class="span2 row">
+            <button class="btn btn-primary" type="submit" id="artistSubmit">작곡가 추가</button>
+            <button class="btn btn-ghost" type="button" id="artistCancel" hidden>수정 취소</button>
+            <span class="status" id="artistStatus"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel-card">
+        <h2>곡 목록 <span class="muted" id="trackCount"></span></h2>
+        <div class="admin-list" id="adminTracks"></div>
+      </section>
+
+      <section class="panel-card">
+        <h2>작곡가 목록 <span class="muted" id="artistCount"></span></h2>
+        <div class="admin-list" id="adminArtists"></div>
+      </section>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

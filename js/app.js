@@ -1,0 +1,732 @@
+import { CONFIG } from './config.js';
+import { loadStore } from './data.js';
+import { Player } from './player.js';
+import { icon } from './icons.js';
+import { esc, fmtTime, coverHTML, hue, initial, timeAgo } from './util.js';
+import { commentsEnabled, listComments, addComment } from './comments.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+const player = new Player();
+const view = $('#view');
+const main = $('#main');
+let store = null;
+
+/* ---------------- 공통 ---------------- */
+
+document.title = CONFIG.siteName;
+$('.brand-name').textContent = CONFIG.siteName;
+$$('[data-icon]').forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+const enc = encodeURIComponent;
+const artistLinks = (t) =>
+  store.artistsOf(t).map((a) => `<a href="#/artist/${enc(a.id)}">${esc(a.name)}</a>`).join(', ') || '알 수 없음';
+const nl2br = (s) => esc(s).replace(/\n/g, '<br>');
+
+/* ---------------- 재생 컨텍스트 ----------------
+ * 'all' | 'recent' | 'artist:ID' | 'year:YYYY' | 'search:검색어'
+ * 화면에 그린 목록과 재생 대기열이 항상 같은 순서를 갖도록, 둘 다 이 함수에서 목록을 얻는다. */
+function ctxTracks(ctx) {
+  const i = ctx.indexOf(':');
+  const kind = i < 0 ? ctx : ctx.slice(0, i);
+  const arg = i < 0 ? '' : ctx.slice(i + 1);
+  switch (kind) {
+    case 'all': return store.tracks;
+    case 'recent': return store.recent();
+    case 'artist': return store.byArtist(arg);
+    case 'year': return store.byYear(arg);
+    case 'search': return store.search(arg).tracks;
+    default: return [];
+  }
+}
+
+const randomIndex = (n) => Math.floor(Math.random() * n);
+
+/** 곡 클릭: 처음 클릭하면 재생, 재생 중인 곡을 다시 클릭하면 일시정지/재개 */
+function clickTrack(ctx, index) {
+  const list = ctxTracks(ctx);
+  const t = list[index];
+  if (!t) return;
+  if (player.current?.id === t.id) player.toggle();
+  else player.playList(list, index, ctx);
+}
+
+function clickTrackById(id) {
+  if (player.current?.id === id) return player.toggle();
+  const list = store.tracks;
+  player.playList(list, list.findIndex((t) => t.id === id), 'all');
+}
+
+function playContext(ctx) {
+  const list = ctxTracks(ctx);
+  if (!list.length) return;
+  if (player.contextId === ctx && player.current) return player.toggle();
+  player.playList(list, player.shuffle ? randomIndex(list.length) : 0, ctx);
+}
+
+function shufflePlay(ctx) {
+  const list = ctxTracks(ctx);
+  if (!list.length) return;
+  player.setShuffle(true);
+  player.playList(list, randomIndex(list.length), ctx);
+}
+
+/* ---------------- 조각 템플릿 ---------------- */
+
+function trackList(ctx) {
+  const tracks = ctxTracks(ctx);
+  if (!tracks.length) return `<p class="muted">곡이 없습니다.</p>`;
+  return `
+  <div class="tracklist" data-ctx="${esc(ctx)}">
+    <div class="tl-head" aria-hidden="true">
+      <span class="tl-num">#</span><span>제목</span><span class="col-year">연도</span>
+      <span class="col-dur">${icon('clock')}</span><span></span>
+    </div>
+    ${tracks
+      .map(
+        (t, i) => `
+    <div class="tl-row" data-id="${esc(t.id)}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(t.title)} 재생">
+      <span class="tl-num"><span class="n">${i + 1}</span><span class="ic-play">${icon('play')}</span><span class="ic-pause">${icon('pause')}</span><span class="eq"><i></i><i></i><i></i></span></span>
+      <span class="tl-main">${coverHTML(t, 'sm')}<span class="tl-text"><span class="tl-title">${esc(t.title)}</span><span class="tl-artists">${artistLinks(t)}</span></span></span>
+      <span class="col-year"><a href="#/year/${enc(t.year)}">${esc(t.year)}</a></span>
+      <span class="col-dur">${t.duration ? fmtTime(t.duration) : ''}</span>
+      <a class="tl-more" href="#/track/${enc(t.id)}" title="곡 정보 · 댓글" aria-label="${esc(t.title)} 곡 정보와 댓글">${icon('comment')}</a>
+    </div>`,
+      )
+      .join('')}
+  </div>`;
+}
+
+const playBtnLg = (ctx) =>
+  `<button class="btn-play-lg" data-play-ctx="${esc(ctx)}" aria-label="재생">${icon('play')}</button>`;
+const shuffleToggle = () =>
+  `<button class="icon-btn big" data-shuffle-toggle aria-label="랜덤 재생 켜기/끄기" title="랜덤 재생">${icon('shuffle')}</button>`;
+
+function artistCard(a) {
+  const n = store.byArtist(a.id).length;
+  return `
+  <div class="card round">
+    <a class="card-link" href="#/artist/${enc(a.id)}" aria-label="${esc(a.name)}"></a>
+    <div class="card-art">${coverHTML(a)}${n ? `<button class="card-play" data-play-ctx="artist:${esc(a.id)}" aria-label="${esc(a.name)} 곡 재생">${icon('play')}</button>` : ''}</div>
+    <div class="card-title">${esc(a.name)}</div>
+    <div class="card-sub">작곡가 · 곡 ${n}개</div>
+  </div>`;
+}
+
+const yearArt = (y, cls = '') =>
+  `<div class="cover cover-fallback year-art ${cls}" style="--h:${hue('year' + y)}" aria-hidden="true">${esc(String(y).slice(-2))}</div>`;
+
+function yearCard(y) {
+  const n = store.byYear(y).length;
+  return `
+  <div class="card">
+    <a class="card-link" href="#/year/${enc(y)}" aria-label="${esc(y)}년"></a>
+    <div class="card-art">${yearArt(y)}<button class="card-play" data-play-ctx="year:${esc(y)}" aria-label="${esc(y)}년 곡 재생">${icon('play')}</button></div>
+    <div class="card-title">${esc(y)}년</div>
+    <div class="card-sub">곡 ${n}개 · 작곡가 ${store.artistsInYear(y).length}명</div>
+  </div>`;
+}
+
+function yearTile(y) {
+  return `
+  <div class="tile">
+    <a class="card-link" href="#/year/${enc(y)}" aria-label="${esc(y)}년"></a>
+    ${yearArt(y)}
+    <span class="tile-title">${esc(y)}년 작업물</span>
+    <button class="tile-play" data-play-ctx="year:${esc(y)}" aria-label="${esc(y)}년 곡 재생">${icon('play')}</button>
+  </div>`;
+}
+
+function artistTile(a) {
+  return `
+  <div class="tile">
+    <a class="card-link" href="#/artist/${enc(a.id)}" aria-label="${esc(a.name)}"></a>
+    ${coverHTML(a)}
+    <span class="tile-title">${esc(a.name)}</span>
+    <button class="tile-play" data-play-ctx="artist:${esc(a.id)}" aria-label="${esc(a.name)} 곡 재생">${icon('play')}</button>
+  </div>`;
+}
+
+const emptyLibrary = () => `
+  <div class="empty">
+    ${icon('music')}
+    <h3>아직 올라온 곡이 없습니다</h3>
+    <p>관리자 페이지에서 첫 곡을 올려 주세요.</p>
+    <a class="btn btn-ghost" href="admin.html">관리자 페이지</a>
+  </div>`;
+
+function pageHeader({ h, art, eyebrow, title, meta }) {
+  return `
+  <header class="page-header">
+    ${art}
+    <div class="info">
+      <p class="eyebrow">${eyebrow}</p>
+      <h1 class="page-title">${title}</h1>
+      <p class="meta">${meta}</p>
+    </div>
+  </header>`;
+}
+
+const page = (h, inner) => `<div class="page" style="--h:${h}">${inner}</div>`;
+
+/* ---------------- 화면 ---------------- */
+
+function viewHome() {
+  const hour = new Date().getHours();
+  const greet = hour < 6 ? '늦은 밤이에요' : hour < 12 ? '좋은 아침이에요' : hour < 18 ? '좋은 오후예요' : '좋은 저녁이에요';
+  const hasTracks = store.tracks.length > 0;
+  const tiles = [...store.years.slice(0, 4).map(yearTile), ...store.artists.filter((a) => store.byArtist(a.id).length).slice(0, 4).map(artistTile)];
+  return `
+  <section class="hero" style="--h:${hue(CONFIG.siteName)}">
+    <p class="eyebrow">${esc(CONFIG.siteName)}</p>
+    <h1>${greet}</h1>
+    <p class="muted">${esc(CONFIG.siteTagline)} · 곡 ${store.tracks.length}개 · 작곡가 ${store.artists.length}명</p>
+    ${hasTracks ? `
+    <div class="hero-actions">
+      <button class="btn btn-primary" data-shuffle-play="all">${icon('shuffle')}전체 랜덤 재생</button>
+      <a class="btn btn-ghost" href="#/tracks">전체 곡 보기</a>
+    </div>
+    ${tiles.length ? `<div class="tiles">${tiles.join('')}</div>` : ''}` : ''}
+  </section>
+  <div class="page-body">
+    ${hasTracks ? `
+    <section class="section">
+      <div class="section-head"><h2>최근 업로드</h2><a class="see-all" href="#/tracks">모두 표시</a></div>
+      ${trackList('recent')}
+    </section>` : emptyLibrary()}
+    ${store.artists.length ? `
+    <section class="section">
+      <div class="section-head"><h2>작곡가</h2><a class="see-all" href="#/artists">모두 표시</a></div>
+      <div class="card-grid">${store.artists.slice(0, 12).map(artistCard).join('')}</div>
+    </section>` : ''}
+    ${store.years.length ? `
+    <section class="section">
+      <div class="section-head"><h2>연도별 보관함</h2><a class="see-all" href="#/years">모두 표시</a></div>
+      <div class="card-grid">${store.years.map(yearCard).join('')}</div>
+    </section>` : ''}
+  </div>`;
+}
+
+function viewAll() {
+  const total = store.tracks.reduce((s, t) => s + (t.duration || 0), 0);
+  return page(
+    140,
+    pageHeader({
+      art: `<div class="cover cover-fallback xl" style="--h:140">${icon('music')}</div>`,
+      eyebrow: '모음',
+      title: '전체 곡',
+      meta: `${esc(CONFIG.siteName)}<span class="dot"></span>곡 ${store.tracks.length}개${total ? `<span class="dot"></span>${fmtTime(total)}` : ''}`,
+    }) +
+      `<div class="page-under">
+        <div class="actions">${playBtnLg('all')}${shuffleToggle()}</div>
+        <div class="page-body">${store.tracks.length ? trackList('all') : emptyLibrary()}</div>
+      </div>`,
+  );
+}
+
+function viewArtists() {
+  return `
+  <div class="page-plain page-body">
+    <h1 class="plain-title">작곡가</h1>
+    ${store.artists.length ? `<div class="card-grid">${store.artists.map(artistCard).join('')}</div>` : '<p class="muted">등록된 작곡가가 없습니다.</p>'}
+  </div>`;
+}
+
+function viewArtist(id) {
+  const a = store.artist(id);
+  if (!a) return viewNotFound();
+  const tracks = store.byArtist(id);
+  const years = [...new Set(tracks.map((t) => t.year))].sort((x, y) => x - y);
+  const span = years.length ? (years.length > 1 ? `${years[0]}–${years.at(-1)}` : `${years[0]}`) : '';
+  const links = (a.links ?? [])
+    .map((u) => {
+      let label = u;
+      try { label = new URL(u).hostname.replace(/^www\./, ''); } catch { /* 그대로 표시 */ }
+      return `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${icon('link')}${esc(label)}</a>`;
+    })
+    .join('');
+  return page(
+    hue(a.id),
+    pageHeader({
+      art: coverHTML(a, 'xl round'),
+      eyebrow: '작곡가',
+      title: esc(a.name),
+      meta: `곡 ${tracks.length}개${span ? `<span class="dot"></span>${span}` : ''}`,
+    }) +
+      `<div class="page-under">
+        <div class="actions">${tracks.length ? playBtnLg(`artist:${a.id}`) + shuffleToggle() : ''}</div>
+        <div class="page-body">
+          <section class="section">
+            <h2>곡</h2>
+            ${trackList(`artist:${a.id}`)}
+          </section>
+          ${a.bio || links ? `
+          <section class="section">
+            <h2>소개</h2>
+            <div class="about-card">${a.bio ? `<p>${nl2br(a.bio)}</p>` : ''}${links ? `<div class="links">${links}</div>` : ''}</div>
+          </section>` : ''}
+        </div>
+      </div>`,
+  );
+}
+
+function viewYears() {
+  return `
+  <div class="page-plain page-body">
+    <h1 class="plain-title">연도별 보관함</h1>
+    ${store.years.length ? `<div class="card-grid">${store.years.map(yearCard).join('')}</div>` : '<p class="muted">아직 곡이 없습니다.</p>'}
+  </div>`;
+}
+
+function viewYear(y) {
+  const tracks = store.byYear(y);
+  if (!tracks.length) return viewNotFound();
+  const artists = store.artistsInYear(y);
+  return page(
+    hue('year' + y),
+    pageHeader({
+      art: yearArt(y, 'xl'),
+      eyebrow: '연도별 보관함',
+      title: `${esc(y)}년`,
+      meta: `곡 ${tracks.length}개<span class="dot"></span><span>${artists
+        .map((a) => `<a href="#/artist/${enc(a.id)}">${esc(a.name)}</a>`)
+        .join(', ')}</span>`,
+    }) +
+      `<div class="page-under">
+        <div class="actions">${playBtnLg(`year:${y}`)}${shuffleToggle()}</div>
+        <div class="page-body">${trackList(`year:${y}`)}</div>
+      </div>`,
+  );
+}
+
+function viewTrack(id) {
+  const t = store.track(id);
+  if (!t) return viewNotFound();
+  const artists = store.artistsOf(t);
+  const first = artists[0];
+  return page(
+    hue(t.id),
+    pageHeader({
+      art: coverHTML(t, 'xl'),
+      eyebrow: '곡',
+      title: esc(t.title),
+      meta: `<span>${artists.map((a) => `${coverHTML(a, 'mini round')}<a href="#/artist/${enc(a.id)}">${esc(a.name)}</a>`).join(', ')}</span>
+        <span class="dot"></span><a href="#/year/${enc(t.year)}">${esc(t.year)}</a>
+        ${t.duration ? `<span class="dot"></span>${fmtTime(t.duration)}` : ''}`,
+    }) +
+      `<div class="page-under">
+        <div class="actions"><button class="btn-play-lg" data-play-track="${esc(t.id)}" aria-label="재생">${icon('play')}</button></div>
+        <div class="page-body">
+          ${t.description ? `<section class="section"><h2>곡 소개</h2><div class="about-card"><p>${nl2br(t.description)}</p></div></section>` : ''}
+          <section class="section" id="comments">
+            <h2>댓글 <span class="count muted" id="commentCount"></span></h2>
+            <div id="commentArea"></div>
+          </section>
+          ${first ? `<section class="section"><div class="section-head"><h2>${esc(first.name)}의 다른 곡</h2><a class="see-all" href="#/artist/${enc(first.id)}">작곡가 페이지</a></div>${trackList(`artist:${first.id}`)}</section>` : ''}
+        </div>
+      </div>`,
+  );
+}
+
+function viewSearch(q) {
+  if (!q.trim()) {
+    return `
+    <div class="page-plain page-body">
+      <h1 class="plain-title">둘러보기</h1>
+      ${store.years.length ? `<section class="section"><h2>연도별</h2><div class="card-grid">${store.years.map(yearCard).join('')}</div></section>` : ''}
+      ${store.artists.length ? `<section class="section"><h2>작곡가</h2><div class="card-grid">${store.artists.map(artistCard).join('')}</div></section>` : ''}
+    </div>`;
+  }
+  const r = store.search(q);
+  return `
+  <div class="page-plain page-body">
+    <h1 class="plain-title">‘${esc(q)}’ 검색 결과</h1>
+    ${!r.tracks.length && !r.artists.length ? `<p class="muted">검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</p>` : ''}
+    ${r.tracks.length ? `<section class="section"><h2>곡</h2>${trackList(`search:${q}`)}</section>` : ''}
+    ${r.artists.length ? `<section class="section"><h2>작곡가</h2><div class="card-grid">${r.artists.map(artistCard).join('')}</div></section>` : ''}
+  </div>`;
+}
+
+const viewNotFound = () => `
+  <div class="page-plain page-body">
+    <div class="empty">${icon('search')}<h3>페이지를 찾을 수 없습니다</h3><p>주소가 바뀌었거나 삭제된 항목입니다.</p><a class="btn btn-ghost" href="#/">홈으로</a></div>
+  </div>`;
+
+/* ---------------- 댓글 ---------------- */
+
+function mountComments(trackId) {
+  const area = $('#commentArea');
+  if (!area) return;
+  if (!commentsEnabled()) {
+    area.innerHTML = `<p class="notice">댓글 기능이 아직 설정되지 않았습니다. 관리자가 <code>js/config.js</code>에 Supabase 정보를 입력하면 댓글을 남길 수 있습니다.</p>`;
+    return;
+  }
+  const savedName = localStorage.getItem('club-comment-name') ?? '';
+  area.innerHTML = `
+    <form class="comment-form" id="commentForm" novalidate>
+      <div class="form-row">
+        <input class="input" name="name" placeholder="이름" maxlength="30" required value="${esc(savedName)}" aria-label="이름">
+        <span class="counter" id="bodyCounter">0 / 1000</span>
+      </div>
+      <textarea class="input" name="body" placeholder="곡에 대한 감상을 남겨 주세요" maxlength="1000" required aria-label="댓글 내용"></textarea>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-row"><span class="muted small">이름은 직접 입력한 그대로 공개됩니다.</span><button class="btn btn-primary btn-sm" type="submit">댓글 남기기</button></div>
+    </form>
+    <ul class="comment-list" id="commentList"><li class="muted">댓글을 불러오는 중…</li></ul>`;
+
+  const form = $('#commentForm');
+  const list = $('#commentList');
+  const counter = $('#bodyCounter');
+  let comments = [];
+
+  const render = () => {
+    $('#commentCount').textContent = comments.length ? comments.length : '';
+    list.innerHTML = comments.length
+      ? comments
+          .map(
+            (c) => `
+        <li class="comment">
+          <div class="cover cover-fallback avatar-sm round" style="--h:${hue(c.name)}" aria-hidden="true">${esc(initial(c.name))}</div>
+          <div class="c-main">
+            <div class="c-head"><strong>${esc(c.name)}</strong><time class="muted" datetime="${esc(c.created_at)}" title="${esc(new Date(c.created_at).toLocaleString('ko-KR'))}">${timeAgo(c.created_at)}</time></div>
+            <p class="c-body">${esc(c.body)}</p>
+          </div>
+        </li>`,
+          )
+          .join('')
+      : `<li class="muted">아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.</li>`;
+  };
+
+  form.body.addEventListener('input', () => (counter.textContent = `${form.body.value.length} / 1000`));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.website.value) return; // 스팸 봇
+    const name = form.name.value.trim();
+    const body = form.body.value.trim();
+    if (!name) return toast('이름을 입력해 주세요.'), form.name.focus();
+    if (!body) return toast('댓글 내용을 입력해 주세요.'), form.body.focus();
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      const row = await addComment(trackId, name, body);
+      localStorage.setItem('club-comment-name', name);
+      comments.unshift(row);
+      form.body.value = '';
+      counter.textContent = '0 / 1000';
+      render();
+      toast('댓글을 남겼습니다.');
+    } catch (err) {
+      toast(`댓글을 저장하지 못했습니다: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  listComments(trackId)
+    .then((rows) => {
+      if (!list.isConnected) return;
+      comments = rows;
+      render();
+    })
+    .catch((err) => {
+      if (list.isConnected) list.innerHTML = `<li class="muted">댓글을 불러오지 못했습니다. (${esc(err.message)})</li>`;
+    });
+}
+
+/* ---------------- 라우터 ---------------- */
+
+function parseHash() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  return parts.map((p) => {
+    try { return decodeURIComponent(p); } catch { return p; }
+  });
+}
+
+let lastRoute = '';
+function route() {
+  if (!store) return;
+  const [r = '', ...rest] = parseHash();
+  const a = rest.join('/');
+  const views = {
+    '': viewHome,
+    tracks: viewAll,
+    artists: viewArtists,
+    artist: () => viewArtist(a),
+    years: viewYears,
+    year: () => viewYear(a),
+    track: () => viewTrack(a),
+    search: () => viewSearch(a),
+  };
+  view.innerHTML = (views[r] ?? viewNotFound)();
+  // 검색어를 입력하는 동안에는 스크롤을 유지한다.
+  if (!(r === 'search' && lastRoute === 'search')) main.scrollTop = 0;
+  lastRoute = r;
+
+  const navKey = r === '' ? 'home' : r === 'artist' || r === 'year' ? `${r}:${a}` : r;
+  $$('[data-nav]').forEach((el) => {
+    const k = el.dataset.nav;
+    el.classList.toggle('active', k === navKey || (k === 'artists' && r === 'artist') || (k === 'years' && r === 'year'));
+  });
+  const input = $('#searchInput');
+  if (r !== 'search') input.value = '';
+  else if (document.activeElement !== input) input.value = a;
+
+  syncPlayingUI();
+  if (r === 'track') mountComments(a);
+}
+
+/* ---------------- 사이드바 보관함 ---------------- */
+
+function renderLibrary() {
+  $('#libYears').innerHTML =
+    store.years
+      .map(
+        (y) => `
+    <a class="lib-item" href="#/year/${enc(y)}" data-nav="year:${esc(y)}">
+      ${yearArt(y, 'lib-art')}
+      <span class="lib-text"><span class="lib-title">${esc(y)}년</span><span class="lib-sub">곡 ${store.byYear(y).length}개</span></span>
+    </a>`,
+      )
+      .join('') || '<p class="lib-empty">아직 곡이 없습니다</p>';
+  $('#libArtists').innerHTML =
+    store.artists
+      .map(
+        (a) => `
+    <a class="lib-item" href="#/artist/${enc(a.id)}" data-nav="artist:${esc(a.id)}">
+      ${coverHTML(a, 'lib-art round')}
+      <span class="lib-text"><span class="lib-title">${esc(a.name)}</span><span class="lib-sub">작곡가 · 곡 ${store.byArtist(a.id).length}개</span></span>
+    </a>`,
+      )
+      .join('') || '<p class="lib-empty">등록된 작곡가가 없습니다</p>';
+}
+
+/* ---------------- 재생 상태 → 화면 동기화 ---------------- */
+
+function setPlayBtn(b, on) {
+  if (b.dataset.on === String(on)) return;
+  b.dataset.on = String(on);
+  b.innerHTML = icon(on ? 'pause' : 'play');
+  b.setAttribute('aria-label', on ? '일시정지' : '재생');
+  b.classList.toggle('on', on);
+}
+
+function syncPlayingUI() {
+  const cur = player.current;
+  const playing = player.playing;
+  $$('.tl-row').forEach((r) => {
+    const on = !!cur && r.dataset.id === cur.id;
+    r.classList.toggle('is-current', on);
+    r.classList.toggle('is-playing', on && playing);
+  });
+  $$('[data-play-ctx]').forEach((b) => setPlayBtn(b, playing && player.contextId === b.dataset.playCtx));
+  $$('[data-play-track]').forEach((b) => setPlayBtn(b, playing && cur?.id === b.dataset.playTrack));
+  $$('[data-shuffle-toggle]').forEach((b) => b.classList.toggle('on', player.shuffle));
+}
+
+/* ---------------- 하단 플레이어 ---------------- */
+
+const pb = {
+  bar: $('#playerBar'), cover: $('#pbCover'), title: $('#pbTitle'), artist: $('#pbArtist'),
+  play: $('#pbPlay'), prev: $('#pbPrev'), next: $('#pbNext'), shuffle: $('#pbShuffle'), repeat: $('#pbRepeat'),
+  seek: $('#pbSeek'), cur: $('#pbCur'), dur: $('#pbDur'), vol: $('#pbVol'), mute: $('#pbMute'),
+};
+const setFill = (range) => range.style.setProperty('--p', `${(range.value / range.max) * 100}%`);
+
+const REPEAT_LABEL = { off: '반복 끔', all: '전체 반복', one: '한 곡 반복' };
+
+function updatePlayerBar() {
+  const t = player.current;
+  pb.bar.classList.toggle('idle', !t);
+  if (t) {
+    pb.cover.innerHTML = coverHTML(t);
+    pb.title.textContent = t.title;
+    pb.title.href = `#/track/${enc(t.id)}`;
+    pb.artist.innerHTML = artistLinks(t);
+  }
+  const playing = player.playing;
+  pb.play.innerHTML = icon(playing ? 'pause' : 'play');
+  pb.play.setAttribute('aria-label', playing ? '일시정지' : '재생');
+  pb.play.title = `${playing ? '일시정지' : '재생'} (Space)`;
+
+  pb.shuffle.classList.toggle('on', player.shuffle);
+  pb.shuffle.setAttribute('aria-pressed', String(player.shuffle));
+  pb.repeat.classList.toggle('on', player.repeat !== 'off');
+  pb.repeat.innerHTML = icon(player.repeat === 'one' ? 'repeatOne' : 'repeat');
+  pb.repeat.title = REPEAT_LABEL[player.repeat];
+  pb.repeat.setAttribute('aria-label', REPEAT_LABEL[player.repeat]);
+
+  const a = player.audio;
+  const v = a.muted ? 0 : a.volume;
+  pb.mute.innerHTML = icon(v === 0 ? 'mute' : v < 0.5 ? 'volumeLow' : 'volume');
+  pb.mute.setAttribute('aria-label', a.muted ? '음소거 해제' : '음소거');
+  if (document.activeElement !== pb.vol) {
+    pb.vol.value = Math.round(v * 100);
+    setFill(pb.vol);
+  }
+
+  document.title = t && playing ? `${t.title} · ${store?.artistsOf(t).map((x) => x.name).join(', ')}` : CONFIG.siteName;
+  updateMediaSession(t);
+  syncPlayingUI();
+}
+
+let seeking = false;
+function updateTime() {
+  const d = player.duration;
+  pb.dur.textContent = fmtTime(d);
+  if (seeking) return;
+  pb.cur.textContent = fmtTime(player.time);
+  pb.seek.value = d ? Math.round((player.time / d) * 1000) : 0;
+  setFill(pb.seek);
+}
+
+pb.play.addEventListener('click', () => {
+  if (player.current) player.toggle();
+  else if (store?.tracks.length) playContext('all');
+});
+pb.prev.addEventListener('click', () => player.prev());
+pb.next.addEventListener('click', () => player.next());
+pb.shuffle.addEventListener('click', () => player.setShuffle(!player.shuffle));
+pb.repeat.addEventListener('click', () => player.cycleRepeat());
+pb.mute.addEventListener('click', () => player.toggleMute());
+
+pb.seek.addEventListener('input', () => {
+  seeking = true;
+  pb.cur.textContent = fmtTime((pb.seek.value / 1000) * player.duration);
+  setFill(pb.seek);
+});
+pb.seek.addEventListener('change', () => {
+  player.seek((pb.seek.value / 1000) * player.duration);
+  seeking = false;
+});
+pb.seek.addEventListener('blur', () => (seeking = false));
+pb.vol.addEventListener('input', () => {
+  player.setVolume(pb.vol.value / 100);
+  setFill(pb.vol);
+});
+
+player.addEventListener('change', updatePlayerBar);
+player.addEventListener('time', updateTime);
+player.addEventListener('error', () => toast('오디오 파일을 불러오지 못했습니다.'));
+
+/* ---------------- 미디어 세션 (잠금 화면, 키보드 미디어 키) ---------------- */
+
+let lastMetaId = null;
+function updateMediaSession(t) {
+  if (!('mediaSession' in navigator)) return;
+  navigator.mediaSession.playbackState = player.playing ? 'playing' : 'paused';
+  if (!t || t.id === lastMetaId) return;
+  lastMetaId = t.id;
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: t.title,
+    artist: store.artistsOf(t).map((a) => a.name).join(', '),
+    album: `${CONFIG.siteName} · ${t.year}`,
+    artwork: t.cover ? [{ src: new URL(t.cover, location.href).href }] : [],
+  });
+}
+if ('mediaSession' in navigator) {
+  const handlers = {
+    play: () => player.play(),
+    pause: () => player.pause(),
+    previoustrack: () => player.prev(),
+    nexttrack: () => player.next(),
+    seekto: (d) => player.seek(d.seekTime),
+    seekbackward: () => player.seek(player.time - 10),
+    seekforward: () => player.seek(player.time + 10),
+  };
+  for (const [k, fn] of Object.entries(handlers)) {
+    try { navigator.mediaSession.setActionHandler(k, fn); } catch { /* 지원하지 않는 동작 */ }
+  }
+}
+
+/* ---------------- 이벤트 위임 ---------------- */
+
+document.addEventListener('click', (e) => {
+  const el = e.target;
+  if (!(el instanceof Element)) return;
+
+  const ctxBtn = el.closest('[data-play-ctx]');
+  if (ctxBtn) return playContext(ctxBtn.dataset.playCtx);
+  const trackBtn = el.closest('[data-play-track]');
+  if (trackBtn) return clickTrackById(trackBtn.dataset.playTrack);
+  const shuf = el.closest('[data-shuffle-play]');
+  if (shuf) return shufflePlay(shuf.dataset.shufflePlay);
+  if (el.closest('[data-shuffle-toggle]')) return player.setShuffle(!player.shuffle);
+
+  if (el.closest('a')) return; // 링크는 이동만 한다
+  const row = el.closest('.tl-row');
+  if (row) clickTrack(row.closest('.tracklist').dataset.ctx, Number(row.dataset.i));
+});
+
+// 마우스로 누른 버튼에 포커스가 남으면 Space 가 그 버튼을 다시 누르므로, 포커스를 주지 않는다.
+document.addEventListener('mousedown', (e) => {
+  if (e.target instanceof Element && e.target.closest('button')) e.preventDefault();
+});
+
+document.addEventListener('keydown', (e) => {
+  const t = e.target;
+  const typing = t instanceof Element && t.matches('input:not([type=range]), textarea, select, [contenteditable]');
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+
+  if (t instanceof Element && t.classList.contains('tl-row') && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    clickTrack(t.closest('.tracklist').dataset.ctx, Number(t.dataset.i));
+    return;
+  }
+  if (e.code === 'Space' && !(t instanceof Element && t.matches('button, a, input'))) {
+    e.preventDefault();
+    if (player.current) player.toggle();
+    else if (store?.tracks.length) playContext('all');
+  } else if (t instanceof Element && t.matches('input[type=range]')) {
+    // 슬라이더에 포커스가 있으면 화살표 키는 슬라이더가 처리한다
+  } else if (e.key === 'ArrowRight' && e.shiftKey) {
+    player.next();
+  } else if (e.key === 'ArrowLeft' && e.shiftKey) {
+    player.prev();
+  } else if (e.key === 'ArrowRight') {
+    player.seek(player.time + 5);
+  } else if (e.key === 'ArrowLeft') {
+    player.seek(player.time - 5);
+  }
+});
+
+$('#btnBack').addEventListener('click', () => history.back());
+$('#btnFwd').addEventListener('click', () => history.forward());
+main.addEventListener('scroll', () => $('#topbar').classList.toggle('solid', main.scrollTop > 48), { passive: true });
+
+let searchTimer;
+$('#searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const url = `#/search/${enc(e.target.value)}`;
+    if (location.hash.startsWith('#/search')) location.replace(url);
+    else location.hash = url;
+  }, 150);
+});
+
+window.addEventListener('hashchange', route);
+
+/* ---------------- 시작 ---------------- */
+
+(async () => {
+  try {
+    store = await loadStore();
+  } catch (err) {
+    view.innerHTML = `<div class="page-plain page-body"><div class="empty">${icon('music')}<h3>곡 목록을 불러오지 못했습니다</h3><p>${esc(err.message)}</p></div></div>`;
+    return;
+  }
+  renderLibrary();
+  route();
+  updatePlayerBar();
+  updateTime();
+})();
