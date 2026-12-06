@@ -1,5 +1,6 @@
 import { CONFIG } from './config.js';
 import { esc, fmtTime, coverHTML, isEmail } from './util.js';
+import { KEY_FILE, sealToken, openToken } from './keybox.js';
 
 const $ = (s) => document.querySelector(s);
 const STORE_KEY = 'club-admin';
@@ -7,7 +8,7 @@ const MAX_BYTES = 95 * 1024 * 1024; // GitHub 파일 하나의 한도는 100MB
 const TRACKS = 'data/tracks.json';
 const ARTISTS = 'data/artists.json';
 
-let conn = null; // { owner, repo, branch, token }
+let conn = null; // { owner, repo, branch, token, via: 'password' | 'token' }
 let tracks = [];
 let artists = [];
 let editingTrack = null;
@@ -178,10 +179,94 @@ async function connect(c, remember) {
   localStorage.removeItem(STORE_KEY);
   (remember ? localStorage : sessionStorage).setItem(STORE_KEY, JSON.stringify(c));
   await reload();
+  $('#passCard').hidden = true;
   $('#connectCard').hidden = true;
   $('#adminMain').hidden = false;
-  $('#connLabel').textContent = `${c.owner}/${c.repo} (${c.branch})`;
+  $('#connLabel').textContent = `${c.owner}/${c.repo} (${c.branch})${c.via === 'password' ? ' · 비밀번호 로그인' : ''}`;
+  // 업로드 비밀번호 설정은 토큰으로 직접 연결한 운영자에게만 보여 준다.
+  $('#keyCard').hidden = c.via === 'password';
+  if (c.via !== 'password') refreshKeyState();
 }
+
+/* ---------------- 업로드 비밀번호 ---------------- */
+
+async function fetchKeyBox() {
+  const r = await fetch(`${KEY_FILE}?v=${Date.now()}`, { cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+$('#passForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const status = $('#passStatus');
+  const btn = f.querySelector('button');
+  btn.disabled = true;
+  setStatus(status, '확인 중…');
+  try {
+    const box = await fetchKeyBox();
+    if (!box) throw new Error('아직 업로드 비밀번호가 설정되지 않았습니다. 운영자에게 문의해 주세요.');
+    const token = await openToken(box, f.password.value);
+    if (!token) throw new Error('비밀번호가 틀렸습니다.');
+    await connect(
+      { owner: CONFIG.github.owner, repo: CONFIG.github.repo, branch: CONFIG.github.branch || 'main', token, via: 'password' },
+      f.remember.checked,
+    );
+    f.reset();
+    setStatus(status, '');
+  } catch (err) {
+    conn = null;
+    const msg = err.status === 401 ? '저장된 토큰이 만료되었거나 취소되었습니다. 운영자에게 비밀번호를 다시 설정해 달라고 요청해 주세요.' : err.message;
+    setStatus(status, msg, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+async function refreshKeyState() {
+  try {
+    const on = await exists(KEY_FILE);
+    $('#keyState').textContent = on ? '· 설정됨' : '· 설정 안 됨';
+    $('#keyRemove').hidden = !on;
+  } catch {
+    $('#keyState').textContent = '';
+  }
+}
+
+$('#keyForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const status = $('#keyStatus');
+  if (f.pw1.value.length < 12) return setStatus(status, '비밀번호는 12자 이상이어야 합니다.', 'err');
+  if (f.pw1.value !== f.pw2.value) return setStatus(status, '두 비밀번호가 다릅니다.', 'err');
+  const btn = f.querySelector('button[type=submit]');
+  btn.disabled = true;
+  try {
+    setStatus(status, '암호화하는 중…');
+    const box = await sealToken(conn.token, f.pw1.value);
+    await commit([jsonChange(KEY_FILE, box, '업로드 비밀번호')], 'Update upload password', (m) => setStatus(status, m));
+    f.reset();
+    setStatus(status, '저장했습니다. 1~2분 뒤부터 새 비밀번호로 로그인할 수 있습니다.', 'ok');
+    refreshKeyState();
+  } catch (err) {
+    setStatus(status, `실패: ${err.message}`, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#keyRemove').addEventListener('click', async () => {
+  if (!confirm('업로드 비밀번호를 없앨까요?\n이후에는 GitHub 토큰으로만 업로드할 수 있습니다.')) return;
+  const status = $('#keyStatus');
+  try {
+    await commit([{ path: KEY_FILE, delete: true }], 'Remove upload password', (m) => setStatus(status, m));
+    setStatus(status, '비밀번호 로그인을 껐습니다.', 'ok');
+    refreshKeyState();
+  } catch (err) {
+    setStatus(status, `실패: ${err.message}`, 'err');
+  }
+});
 
 async function reload() {
   [tracks, artists] = await Promise.all([readJson(TRACKS, []), readJson(ARTISTS, [])]);
@@ -197,6 +282,7 @@ $('#connectForm').addEventListener('submit', async (e) => {
     repo: f.repo.value.trim(),
     branch: f.branch.value.trim() || 'main',
     token: f.token.value.trim(),
+    via: 'token',
   };
   setStatus(status, '확인 중…');
   f.querySelector('button').disabled = true;
@@ -544,6 +630,15 @@ document.addEventListener('click', (e) => {
   f.branch.value = CONFIG.github.branch || 'main';
   trackForm.year.value = new Date().getFullYear();
   trackForm.date.value = today();
+
+  // 비밀번호가 아직 없으면 운영자 연결 안내를 펼쳐 둔다.
+  fetchKeyBox()
+    .then((box) => {
+      if (box) return;
+      $('#passIntro').textContent = '아직 업로드 비밀번호가 설정되지 않았습니다. 운영자가 아래에서 GitHub 토큰으로 연결한 뒤 비밀번호를 만들어 주세요.';
+      $('#ownerGuide').open = true;
+    })
+    .catch(() => {});
 
   const saved = sessionStorage.getItem(STORE_KEY) ?? localStorage.getItem(STORE_KEY);
   if (!saved) return;

@@ -521,3 +521,7 @@ input[type=file].input { padding: 8px; }
 @media (max-width: 700px) {
   .form-grid { grid-template-columns: 1fr; }
 }
+
+/* 운영자 연결 영역: 접힌 상태에서는 제목 줄만 보인다 */
+#connectCard .guide { margin-top: 0; }
+#connectCard .guide > p, #connectCard .guide > form { margin-top: 12px; }
