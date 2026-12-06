@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { esc, fmtTime, coverHTML } from './util.js';
+import { esc, fmtTime, coverHTML, isEmail } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const STORE_KEY = 'club-admin';
@@ -252,7 +252,7 @@ function renderAll() {
         (a) => `
     <div class="admin-item">
       ${coverHTML(a, 'round')}
-      <div style="min-width:0"><div class="t">${esc(a.name)}</div><div class="s">곡 ${tracks.filter((t) => t.artists?.includes(a.id)).length}개${a.bio ? ` · ${esc(a.bio)}` : ''}</div></div>
+      <div style="min-width:0"><div class="t">${esc(a.name)}</div><div class="s">곡 ${tracks.filter((t) => t.artists?.includes(a.id)).length}개${a.email ? ` · ${esc(a.email)}` : ''}${a.bio ? ` · ${esc(a.bio)}` : ''}</div></div>
       <div class="btns"><button class="btn btn-ghost btn-sm" data-edit-artist="${esc(a.id)}">수정</button><button class="btn btn-danger btn-sm" data-del-artist="${esc(a.id)}">삭제</button></div>
     </div>`,
       )
@@ -429,6 +429,7 @@ function editArtist(id) {
   editingArtist = a;
   artistForm.reset();
   artistForm.name.value = a.name;
+  artistForm.email.value = a.email ?? '';
   artistForm.bio.value = a.bio ?? '';
   artistForm.links.value = (a.links ?? []).join('\n');
   $('#artistFormTitle').textContent = `작곡가 수정: ${a.name}`;
@@ -448,6 +449,8 @@ artistForm.addEventListener('submit', async (e) => {
   const status = $('#artistStatus');
   const name = artistForm.name.value.trim();
   if (!name) return setStatus(status, '이름을 입력해 주세요.', 'err');
+  const email = artistForm.email.value.trim();
+  if (email && !isEmail(email)) return setStatus(status, '이메일 형식이 올바르지 않습니다.', 'err');
   const links = artistForm.links.value
     .split('\n')
     .map((s) => s.trim())
@@ -469,7 +472,14 @@ artistForm.addEventListener('submit', async (e) => {
     }
     setStatus(status, '최신 작곡가 목록 확인 중…');
     const latest = await readJson(ARTISTS, []);
-    const artist = { id, name, bio: artistForm.bio.value.trim(), links, ...(image ? { image } : {}) };
+    const artist = {
+      id,
+      name,
+      bio: artistForm.bio.value.trim(),
+      links,
+      ...(email ? { email } : {}),
+      ...(image ? { image } : {}),
+    };
     const i = latest.findIndex((a) => a.id === id);
     if (i >= 0) latest[i] = artist;
     else latest.push(artist);

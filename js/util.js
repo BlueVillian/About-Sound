@@ -26,6 +26,29 @@ export function coverHTML(item, cls = '') {
   return `<div class="cover cover-fallback ${cls}" style="--h:${hue(item?.id ?? label)}" aria-hidden="true">${esc(initial(label))}</div>`;
 }
 
+/** 유튜브 주소에서 영상 ID를 꺼낸다. 유튜브 주소가 아니면 null. */
+export function youtubeId(input) {
+  let u;
+  try {
+    u = new URL(String(input).trim());
+  } catch {
+    return null;
+  }
+  const host = u.hostname.replace(/^(www|m|music)\./, '');
+  let id = null;
+  if (host === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    if (u.pathname === '/watch') id = u.searchParams.get('v');
+    else {
+      const m = /^\/(shorts|embed|live|v)\/([^/?#]+)/.exec(u.pathname);
+      if (m) id = m[2];
+    }
+  }
+  return id && /^[\w-]{11}$/.test(id) ? id : null;
+}
+
+export const isEmail = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(s).trim());
+
 export function timeAgo(iso) {
   const d = new Date(iso);
   const s = (Date.now() - d.getTime()) / 1000;

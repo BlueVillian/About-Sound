@@ -2,8 +2,8 @@ import { CONFIG } from './config.js';
 import { loadStore } from './data.js';
 import { Player } from './player.js';
 import { icon } from './icons.js';
-import { esc, fmtTime, coverHTML, hue, initial, timeAgo } from './util.js';
-import { commentsEnabled, listComments, addComment } from './comments.js';
+import { esc, fmtTime, coverHTML, hue, initial, timeAgo, youtubeId, isEmail } from './util.js';
+import { commentsEnabled, supabaseEnabled, listComments, addComment, submitRequest } from './comments.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -199,6 +199,17 @@ function viewHome() {
     ${tiles.length ? `<div class="tiles">${tiles.join('')}</div>` : ''}` : ''}
   </section>
   <div class="page-body">
+    <section class="section request-banner">
+      <div>
+        <p class="eyebrow">신청 받는 중</p>
+        <h2>여러분의 게임에 음악을 만들어 드립니다</h2>
+        <p class="muted">게임을 지원해 주시면 동아리원들이 그 게임을 주제로 음악을 만듭니다. 곡이나 게임 음악 분석도 신청할 수 있습니다.</p>
+      </div>
+      <div class="banner-actions">
+        <a class="btn btn-primary" href="#/request/production">${icon('gamepad')}음악 제작 요청</a>
+        <a class="btn btn-ghost" href="#/request/analysis">${icon('wave')}분석 요청</a>
+      </div>
+    </section>
     ${hasTracks ? `
     <section class="section">
       <div class="section-head"><h2>최근 업로드</h2><a class="see-all" href="#/tracks">모두 표시</a></div>
@@ -255,6 +266,9 @@ function viewArtist(id) {
       return `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${icon('link')}${esc(label)}</a>`;
     })
     .join('');
+  const email = a.email && isEmail(a.email)
+    ? `<a class="chip" href="mailto:${esc(a.email)}">${icon('mail')}${esc(a.email)}</a>`
+    : '';
   return page(
     hue(a.id),
     pageHeader({
@@ -264,16 +278,19 @@ function viewArtist(id) {
       meta: `곡 ${tracks.length}개${span ? `<span class="dot"></span>${span}` : ''}`,
     }) +
       `<div class="page-under">
-        <div class="actions">${tracks.length ? playBtnLg(`artist:${a.id}`) + shuffleToggle() : ''}</div>
+        <div class="actions">
+          ${tracks.length ? playBtnLg(`artist:${a.id}`) + shuffleToggle() : ''}
+          <a class="btn btn-ghost" href="#/request/production/${enc(a.id)}">${icon('send')}이 작곡가에게 요청하기</a>
+        </div>
         <div class="page-body">
           <section class="section">
             <h2>곡</h2>
             ${trackList(`artist:${a.id}`)}
           </section>
-          ${a.bio || links ? `
+          ${a.bio || links || email ? `
           <section class="section">
             <h2>소개</h2>
-            <div class="about-card">${a.bio ? `<p>${nl2br(a.bio)}</p>` : ''}${links ? `<div class="links">${links}</div>` : ''}</div>
+            <div class="about-card">${a.bio ? `<p>${nl2br(a.bio)}</p>` : ''}${links || email ? `<div class="links">${email}${links}</div>` : ''}</div>
           </section>` : ''}
         </div>
       </div>`,
@@ -355,6 +372,196 @@ function viewSearch(q) {
     ${r.tracks.length ? `<section class="section"><h2>곡</h2>${trackList(`search:${q}`)}</section>` : ''}
     ${r.artists.length ? `<section class="section"><h2>작곡가</h2><div class="card-grid">${r.artists.map(artistCard).join('')}</div></section>` : ''}
   </div>`;
+}
+
+/* ---------------- 신청 ---------------- */
+
+const REQUEST_TYPES = {
+  production: {
+    icon: 'gamepad',
+    label: '음악 제작 요청',
+    desc: '게임을 지원해 주시면 동아리원들이 그 게임을 주제로 음악을 만듭니다.',
+    subject: '게임 이름',
+    subjectPh: '예: Crushmino',
+    message: '게임 소개와 원하는 음악',
+    messagePh: '게임 장르와 분위기, 필요한 곡(타이틀, 전투, 엔딩 등), 참고하고 싶은 음악, 사용 범위 등을 자유롭게 적어 주세요.',
+    yt: '게임 플레이 영상, 트레일러, 참고 음악 링크',
+  },
+  analysis: {
+    icon: 'wave',
+    label: '분석 요청',
+    desc: '곡이나 게임 음악을 보내 주시면 동아리에서 화성, 편곡, 사운드를 분석해 드립니다.',
+    subject: '분석할 곡 또는 게임 이름',
+    subjectPh: '예: 게임 OST 메인 테마',
+    message: '궁금한 점',
+    messagePh: '어떤 부분이 궁금한지(코드 진행, 편곡 구성, 믹싱, 사운드 디자인 등) 적어 주세요.',
+    yt: '분석할 음악의 유튜브 링크',
+  },
+};
+
+function viewRequest(type, artistId) {
+  if (!REQUEST_TYPES[type]) type = 'production';
+  const T = REQUEST_TYPES[type];
+  const artist = artistId ? store.artist(artistId) : null;
+  const typeCards = Object.entries(REQUEST_TYPES)
+    .map(
+      ([k, v]) => `
+      <a class="type-card ${k === type ? 'on' : ''}" href="#/request/${k}${artist ? `/${enc(artist.id)}` : ''}" aria-current="${k === type}">
+        <span class="type-icon">${icon(v.icon)}</span>
+        <span><span class="type-title">${v.label}</span><span class="type-desc">${v.desc}</span></span>
+        <span class="type-check">${icon('check')}</span>
+      </a>`,
+    )
+    .join('');
+  const artistOptions = store.artists
+    .map((a) => `<option value="${esc(a.id)}" ${artist?.id === a.id ? 'selected' : ''}>${esc(a.name)}</option>`)
+    .join('');
+
+  return page(
+    type === 'production' ? 265 : 200,
+    pageHeader({
+      art: `<div class="cover cover-fallback xl" style="--h:${type === 'production' ? 265 : 200}">${icon('send')}</div>`,
+      eyebrow: '신청',
+      title: '음악 제작 · 분석 신청',
+      meta: `${esc(CONFIG.siteName)}<span class="dot"></span>보내 주신 내용은 동아리 운영진만 볼 수 있습니다`,
+    }) +
+      `<div class="page-under"><div class="page-body request-page">
+        <div class="type-cards" role="tablist" aria-label="신청 유형">${typeCards}</div>
+        ${
+          supabaseEnabled()
+            ? `
+        <form class="request-form form-grid" id="requestForm" novalidate>
+          <input type="hidden" name="type" value="${type}">
+          <label class="span2"><span>${T.subject} <em>*</em></span><input class="input" name="subject" maxlength="120" required placeholder="${esc(T.subjectPh)}"></label>
+          <label><span>신청자 / 팀 이름 <em>*</em></span><input class="input" name="requester_name" maxlength="60" required autocomplete="name"></label>
+          <label><span>답변받을 이메일 <em>*</em></span><input class="input" name="email" type="email" maxlength="200" required autocomplete="email" placeholder="name@example.com"></label>
+          <label>원하는 작곡가
+            <select class="input" name="artist_id" id="reqArtist">
+              <option value="">${type === 'production' ? '동아리 전체 (상관없음)' : '상관없음'}</option>
+              ${artistOptions}
+            </select>
+            <span class="help" id="reqArtistMail"></span>
+          </label>
+          ${type === 'production' ? `<label>희망 일정 (선택)<input class="input" name="deadline" type="date"></label>` : '<span></span>'}
+          <div class="field span2">
+            <span>${icon('youtube')} ${T.yt} <span class="help">(최대 5개)</span></span>
+            <div class="yt-list" id="ytList"></div>
+            <button type="button" class="btn btn-ghost btn-sm yt-add" id="ytAdd">${icon('plus')}링크 추가</button>
+          </div>
+          <label class="span2"><span>${T.message} <em>*</em></span><textarea class="input" name="message" maxlength="3000" required rows="6" placeholder="${esc(T.messagePh)}"></textarea></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check span2"><input type="checkbox" name="agree" required> 신청 처리와 답변을 위해 이름과 이메일을 수집하는 데 동의합니다. (처리가 끝나면 삭제합니다)</label>
+          <div class="span2 row"><button class="btn btn-primary" type="submit">${icon('send')}신청서 보내기</button><span class="status" id="reqStatus"></span></div>
+        </form>`
+            : `<p class="notice">신청 기능이 아직 설정되지 않았습니다. 관리자가 <code>js/config.js</code>에 Supabase 정보를 입력하면 신청서를 받을 수 있습니다.</p>`
+        }
+      </div></div>`,
+  );
+}
+
+function mountRequestForm() {
+  const form = $('#requestForm');
+  if (!form) return;
+  const list = $('#ytList');
+  const MAX_YT = 5;
+
+  const addRow = (value = '') => {
+    if (list.children.length >= MAX_YT) return;
+    const row = document.createElement('div');
+    row.className = 'yt-row';
+    row.innerHTML = `
+      <div class="yt-thumb">${icon('youtube')}</div>
+      <input class="input" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="유튜브 링크">
+      <button type="button" class="icon-btn yt-remove" aria-label="링크 삭제">${icon('x')}</button>`;
+    const input = row.querySelector('input');
+    input.value = value;
+    input.addEventListener('input', () => updateRow(row));
+    row.querySelector('.yt-remove').addEventListener('click', () => {
+      row.remove();
+      if (!list.children.length) addRow();
+      syncAdd();
+    });
+    list.append(row);
+    syncAdd();
+    return input;
+  };
+  const updateRow = (row) => {
+    const v = row.querySelector('input').value.trim();
+    const id = youtubeId(v);
+    row.classList.toggle('invalid', !!v && !id);
+    row.querySelector('.yt-thumb').innerHTML = id
+      ? `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="">`
+      : icon('youtube');
+  };
+  const syncAdd = () => ($('#ytAdd').hidden = list.children.length >= MAX_YT);
+  $('#ytAdd').addEventListener('click', () => addRow()?.focus());
+  addRow();
+
+  const artistSel = $('#reqArtist');
+  const showArtistMail = () => {
+    const a = store.artist(artistSel.value);
+    $('#reqArtistMail').innerHTML =
+      a?.email && isEmail(a.email) ? `이 작곡가에게 직접 메일을 보낼 수도 있습니다: <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>` : '';
+  };
+  artistSel.addEventListener('change', showArtistMail);
+  showArtistMail();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = $('#reqStatus');
+    const fail = (msg, el) => {
+      status.textContent = msg;
+      status.className = 'status err';
+      el?.focus();
+    };
+    if (form.website.value) return; // 스팸 봇
+
+    const subject = form.subject.value.trim();
+    const name = form.requester_name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    if (!subject) return fail(`${REQUEST_TYPES[form.type.value].subject}을(를) 입력해 주세요.`, form.subject);
+    if (!name) return fail('신청자 또는 팀 이름을 입력해 주세요.', form.requester_name);
+    if (!isEmail(email)) return fail('답변받을 이메일 주소를 정확히 입력해 주세요.', form.email);
+
+    const ytInputs = [...list.querySelectorAll('input')];
+    const bad = ytInputs.find((i) => i.value.trim() && !youtubeId(i.value));
+    if (bad) return fail('유튜브 링크 형식이 아닙니다. 주소를 확인해 주세요.', bad);
+    const youtube_urls = [...new Set(ytInputs.map((i) => youtubeId(i.value)).filter(Boolean))].map(
+      (id) => `https://www.youtube.com/watch?v=${id}`,
+    );
+
+    if (!message) return fail('내용을 입력해 주세요.', form.message);
+    if (!form.agree.checked) return fail('개인정보 수집에 동의해 주세요.', form.agree);
+
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    status.textContent = '보내는 중…';
+    status.className = 'status';
+    try {
+      await submitRequest({
+        type: form.type.value,
+        subject,
+        requester_name: name,
+        email,
+        artist_id: artistSel.value || null,
+        youtube_urls,
+        message,
+        deadline: form.deadline?.value || null,
+      });
+      form.closest('.request-page').innerHTML = `
+        <div class="empty request-done">
+          <span class="done-mark">${icon('check')}</span>
+          <h3>신청서를 보냈습니다</h3>
+          <p>운영진이 확인한 뒤 <b>${esc(email)}</b>(으)로 답변드리겠습니다.</p>
+          <a class="btn btn-ghost" href="#/">홈으로</a>
+        </div>`;
+      main.scrollTop = 0;
+    } catch (err) {
+      btn.disabled = false;
+      fail(`신청서를 보내지 못했습니다: ${err.message}`);
+    }
+  });
 }
 
 const viewNotFound = () => `
@@ -467,6 +674,7 @@ function route() {
     year: () => viewYear(a),
     track: () => viewTrack(a),
     search: () => viewSearch(a),
+    request: () => viewRequest(rest[0], rest[1]),
   };
   view.innerHTML = (views[r] ?? viewNotFound)();
   // 검색어를 입력하는 동안에는 스크롤을 유지한다.
@@ -484,6 +692,7 @@ function route() {
 
   syncPlayingUI();
   if (r === 'track') mountComments(a);
+  if (r === 'request') mountRequestForm();
 }
 
 /* ---------------- 사이드바 보관함 ---------------- */

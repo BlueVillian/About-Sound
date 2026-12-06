@@ -76,7 +76,8 @@
         <h2 id="artistFormTitle">작곡가 추가</h2>
         <form id="artistForm" class="form-grid">
           <label>이름<input class="input" name="name" required maxlength="60"></label>
-          <label>프로필 이미지 (선택)
+          <label>이메일 (선택, 작곡가 페이지에 공개됩니다)<input class="input" name="email" type="email" maxlength="200" placeholder="name@example.com"></label>
+          <label class="span2">프로필 이미지 (선택)
             <input class="input" name="image" type="file" accept="image/*">
             <span class="preview" id="imagePreview"></span>
           </label>

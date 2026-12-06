@@ -1,8 +1,9 @@
 import { CONFIG } from './config.js';
 
-export const commentsEnabled = () => Boolean(CONFIG.supabase?.url && CONFIG.supabase?.anonKey);
+export const supabaseEnabled = () => Boolean(CONFIG.supabase?.url && CONFIG.supabase?.anonKey);
+export const commentsEnabled = supabaseEnabled;
 
-const endpoint = () => `${CONFIG.supabase.url.replace(/\/+$/, '')}/rest/v1/comments`;
+const endpoint = (table) => `${CONFIG.supabase.url.replace(/\/+$/, '')}/rest/v1/${table}`;
 
 function headers(extra = {}) {
   const key = CONFIG.supabase.anonKey;
@@ -20,13 +21,13 @@ async function check(r) {
 
 export async function listComments(trackId) {
   const q = `select=id,name,body,created_at&track_id=eq.${encodeURIComponent(trackId)}&order=created_at.desc&limit=200`;
-  const r = await check(await fetch(`${endpoint()}?${q}`, { headers: headers() }));
+  const r = await check(await fetch(`${endpoint('comments')}?${q}`, { headers: headers() }));
   return r.json();
 }
 
 export async function addComment(trackId, name, body) {
   const r = await check(
-    await fetch(endpoint(), {
+    await fetch(endpoint('comments'), {
       method: 'POST',
       headers: headers({ Prefer: 'return=representation' }),
       body: JSON.stringify({ track_id: trackId, name, body }),
@@ -34,4 +35,15 @@ export async function addComment(trackId, name, body) {
   );
   const [row] = await r.json();
   return row;
+}
+
+/** 신청서 제출. 신청 내용은 공개 조회가 막혀 있으므로 응답 본문을 받지 않는다. */
+export async function submitRequest(data) {
+  await check(
+    await fetch(endpoint('requests'), {
+      method: 'POST',
+      headers: headers({ Prefer: 'return=minimal' }),
+      body: JSON.stringify(data),
+    }),
+  );
 }
