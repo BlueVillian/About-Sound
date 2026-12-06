@@ -13,8 +13,8 @@ export const CONFIG = {
 
   // 관리자 페이지(admin.html)에서 곡을 올릴 GitHub 저장소 기본값
   github: {
-    owner: '',
-    repo: '',
+    owner: 'BlueVillian',
+    repo: 'About-Sound',
     branch: 'main',
   },
 };
