@@ -276,7 +276,7 @@ function viewArtist(id) {
     })
     .join('');
   const email = a.email && isEmail(a.email)
-    ? `<a class="chip" href="mailto:${esc(a.email)}">${icon('mail')}${esc(a.email)}</a>`
+    ? `<a class="btn btn-ghost" href="mailto:${esc(a.email)}">${icon('mail')}${esc(a.email)}</a>`
     : '';
   return page(
     hue(a.id),
@@ -289,17 +289,17 @@ function viewArtist(id) {
       `<div class="page-under">
         <div class="actions">
           ${tracks.length ? playBtnLg(`artist:${a.id}`) + shuffleToggle() : ''}
-          <a class="btn btn-ghost" ${requestLink('production', a.id)}>${icon('send')}이 작곡가에게 요청하기</a>
+          ${email}
         </div>
         <div class="page-body">
           <section class="section">
             <h2>곡</h2>
             ${trackList(`artist:${a.id}`)}
           </section>
-          ${a.bio || links || email ? `
+          ${a.bio || links ? `
           <section class="section">
             <h2>소개</h2>
-            <div class="about-card">${a.bio ? `<p>${nl2br(a.bio)}</p>` : ''}${links || email ? `<div class="links">${email}${links}</div>` : ''}</div>
+            <div class="about-card">${a.bio ? `<p>${nl2br(a.bio)}</p>` : ''}${links ? `<div class="links">${links}</div>` : ''}</div>
           </section>` : ''}
         </div>
       </div>`,
@@ -485,10 +485,10 @@ function googleFormUrl(type) {
 }
 
 /** 신청 버튼의 href. Google 폼이 있으면 새 탭에서 폼을 바로 열고, 없으면 사이트 신청서로 간다. */
-function requestLink(type, artistId) {
+function requestLink(type) {
   const url = googleFormUrl(type);
   if (url) return `href="${esc(url)}" target="_blank" rel="noopener"`;
-  return `href="#/request/${type}${artistId ? `/${enc(artistId)}` : ''}"`;
+  return `href="#/request/${type}"`;
 }
 
 function mountRequestForm() {
