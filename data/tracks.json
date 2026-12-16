@@ -336,18 +336,6 @@
     "duration": 122
   },
   {
-    "id": "t811338540",
-    "title": "ZEUS (중간 공유)",
-    "artists": [
-      "a12c046d"
-    ],
-    "year": 2025,
-    "date": "2025-09-01",
-    "description": "영화 리얼스틸에서 제우스 라는 로봇이 등장하는 씬에 맞춰 만들어보았습니다.",
-    "audio": "audio/t811338540.mp3",
-    "duration": 50
-  },
-  {
     "id": "t6ff4603dd",
     "title": "Strangers (중간 공유)",
     "artists": [
@@ -1186,18 +1174,6 @@
     "description": "",
     "audio": "audio/tc8f5a7b22.mp3",
     "duration": 87
-  },
-  {
-    "id": "te456aeefe",
-    "title": "Christmas",
-    "artists": [
-      "a12c046d"
-    ],
-    "year": 2026,
-    "date": "2026-10-01",
-    "description": "",
-    "audio": "audio/te456aeefe.mp3",
-    "duration": 124
   },
   {
     "id": "t98b2cbd18",
