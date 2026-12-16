@@ -18,6 +18,13 @@ let store = null;
 document.title = CONFIG.siteName;
 $('.brand-name').textContent = CONFIG.siteName;
 $$('[data-icon]').forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+if (googleFormUrl('production')) {
+  $$('a[data-nav="request"]').forEach((el) => {
+    el.href = googleFormUrl('production');
+    el.target = '_blank';
+    el.rel = 'noopener';
+  });
+}
 
 let toastTimer;
 function toast(msg) {
@@ -29,6 +36,11 @@ function toast(msg) {
 }
 
 const enc = encodeURIComponent;
+/** 머리글·배너 그라데이션 색상(hue). 강조색 #ff7a1a 와 같은 주황 계열 */
+const THEME_HUE = 24;
+/** 제작 음원의 사용 범위 안내 (홈 배너, 음악 제작 요청 페이지) */
+const USAGE_NOTE =
+  '해당 활동으로 제작되는 음원은 스터디 내 활동 및 개발사의 레퍼런스 활용을 위해 제작됩니다. 실제 게임 내 사용을 담보하지 않습니다. 음원을 실제 게임에 사용하고 싶으실 경우, 작곡가와 별도 계약을 진행하셔야 합니다.';
 const artistLinks = (t) =>
   store.artistsOf(t).map((a) => `<a href="#/artist/${enc(a.id)}">${esc(a.name)}</a>`).join(', ') || '알 수 없음';
 const nl2br = (s) => esc(s).replace(/\n/g, '<br>');
@@ -182,14 +194,11 @@ const page = (h, inner) => `<div class="page" style="--h:${h}">${inner}</div>`;
 /* ---------------- 화면 ---------------- */
 
 function viewHome() {
-  const hour = new Date().getHours();
-  const greet = hour < 6 ? '늦은 밤이에요' : hour < 12 ? '좋은 아침이에요' : hour < 18 ? '좋은 오후예요' : '좋은 저녁이에요';
   const hasTracks = store.tracks.length > 0;
   const tiles = [...store.years.slice(0, 4).map(yearTile), ...store.artists.filter((a) => store.byArtist(a.id).length).slice(0, 4).map(artistTile)];
   return `
-  <section class="hero" style="--h:${hue(CONFIG.siteName)}">
-    <p class="eyebrow">${esc(CONFIG.siteName)}</p>
-    <h1>${greet}</h1>
+  <section class="hero" style="--h:${THEME_HUE}">
+    <h1>${esc(CONFIG.siteName)}</h1>
     <p class="muted">${esc(CONFIG.siteTagline)} · 곡 ${store.tracks.length}개 · 작곡가 ${store.artists.length}명</p>
     ${hasTracks ? `
     <div class="hero-actions">
@@ -201,13 +210,13 @@ function viewHome() {
   <div class="page-body">
     <section class="section request-banner">
       <div>
-        <p class="eyebrow">신청 받는 중</p>
-        <h2>여러분의 게임에 음악을 만들어 드립니다</h2>
-        <p class="muted">게임을 지원해 주시면 동아리원들이 그 게임을 주제로 음악을 만듭니다. 곡이나 게임 음악 분석도 신청할 수 있습니다.</p>
+        <h2>게임 작곡 프로젝트 접수 중!</h2>
+        <p class="muted">게임을 지원해 주시면 스터디 내에서 해당 게임을 주제로 음악을 제작해드립니다. 사운드 분석 또한 가능합니다.</p>
+        <p class="banner-note">${USAGE_NOTE}</p>
       </div>
       <div class="banner-actions">
-        <a class="btn btn-primary" href="#/request/production">${icon('gamepad')}음악 제작 요청</a>
-        <a class="btn btn-ghost" href="#/request/analysis">${icon('wave')}분석 요청</a>
+        <a class="btn btn-primary" ${requestLink('production')}>${icon('gamepad')}음악 제작 요청</a>
+        <a class="btn btn-ghost" ${requestLink('analysis')}>${icon('wave')}분석 요청</a>
       </div>
     </section>
     ${hasTracks ? `
@@ -233,7 +242,7 @@ function viewAll() {
   return page(
     140,
     pageHeader({
-      art: `<div class="cover cover-fallback xl" style="--h:25">${icon('music')}</div>`,
+      art: `<div class="cover cover-fallback xl theme-art" style="--h:${THEME_HUE}">${icon('music')}</div>`,
       eyebrow: '모음',
       title: '전체 곡',
       meta: `${esc(CONFIG.siteName)}<span class="dot"></span>곡 ${store.tracks.length}개${total ? `<span class="dot"></span>${fmtTime(total)}` : ''}`,
@@ -267,7 +276,7 @@ function viewArtist(id) {
     })
     .join('');
   const email = a.email && isEmail(a.email)
-    ? `<a class="chip" href="mailto:${esc(a.email)}">${icon('mail')}${esc(a.email)}</a>`
+    ? `<a class="btn btn-ghost" href="mailto:${esc(a.email)}">${icon('mail')}${esc(a.email)}</a>`
     : '';
   return page(
     hue(a.id),
@@ -280,17 +289,17 @@ function viewArtist(id) {
       `<div class="page-under">
         <div class="actions">
           ${tracks.length ? playBtnLg(`artist:${a.id}`) + shuffleToggle() : ''}
-          <a class="btn btn-ghost" href="#/request/production/${enc(a.id)}">${icon('send')}이 작곡가에게 요청하기</a>
+          ${email}
         </div>
         <div class="page-body">
           <section class="section">
             <h2>곡</h2>
             ${trackList(`artist:${a.id}`)}
           </section>
-          ${a.bio || links || email ? `
+          ${a.bio || links ? `
           <section class="section">
             <h2>소개</h2>
-            <div class="about-card">${a.bio ? `<p>${nl2br(a.bio)}</p>` : ''}${links || email ? `<div class="links">${email}${links}</div>` : ''}</div>
+            <div class="about-card">${a.bio ? `<p>${nl2br(a.bio)}</p>` : ''}${links ? `<div class="links">${links}</div>` : ''}</div>
           </section>` : ''}
         </div>
       </div>`,
@@ -380,7 +389,7 @@ const REQUEST_TYPES = {
   production: {
     icon: 'gamepad',
     label: '음악 제작 요청',
-    desc: '게임을 지원해 주시면 동아리원들이 그 게임을 주제로 음악을 만듭니다.',
+    desc: '게임을 지원해 주시면 스터디 내에서 해당 게임을 주제로 음악을 제작해드립니다.',
     subject: '게임 이름',
     subjectPh: '예: Crushmino',
     message: '게임 소개와 원하는 음악',
@@ -403,7 +412,6 @@ function viewRequest(type, artistId) {
   if (!REQUEST_TYPES[type]) type = 'production';
   const T = REQUEST_TYPES[type];
   const artist = artistId ? store.artist(artistId) : null;
-  const formUrl = googleFormUrl(type);
   const typeCards = Object.entries(REQUEST_TYPES)
     .map(
       ([k, v]) => `
@@ -419,19 +427,18 @@ function viewRequest(type, artistId) {
     .join('');
 
   return page(
-    type === 'production' ? 265 : 200,
+    type === 'production' ? THEME_HUE : THEME_HUE - 12,
     pageHeader({
-      art: `<div class="cover cover-fallback xl" style="--h:${type === 'production' ? 265 : 200}">${icon('send')}</div>`,
+      art: `<div class="cover cover-fallback xl theme-art" style="--h:${type === 'production' ? THEME_HUE : THEME_HUE - 12}">${icon('send')}</div>`,
       eyebrow: '신청',
       title: '음악 제작 · 분석 신청',
       meta: `${esc(CONFIG.siteName)}<span class="dot"></span>보내 주신 내용은 동아리 운영진만 볼 수 있습니다`,
     }) +
       `<div class="page-under"><div class="page-body request-page">
         <div class="type-cards" role="tablist" aria-label="신청 유형">${typeCards}</div>
+        ${type === 'production' ? `<p class="usage-note">${icon('info')}<span>${USAGE_NOTE}</span></p>` : ''}
         ${
-          formUrl
-            ? googleFormCard(type, formUrl, artist)
-            : supabaseEnabled()
+          supabaseEnabled()
             ? `
         <form class="request-form form-grid" id="requestForm" novalidate>
           <input type="hidden" name="type" value="${type}">
@@ -477,29 +484,11 @@ function googleFormUrl(type) {
   }
 }
 
-function googleFormCard(type, url, artist) {
-  const T = REQUEST_TYPES[type];
-  const items = [
-    T.subject,
-    '신청자 / 팀 이름과 답변받을 이메일',
-    '원하는 작곡가 (있다면)',
-    T.yt,
-    T.message,
-    ...(type === 'production' ? ['희망 일정 (있다면)'] : []),
-  ];
-  return `
-        <div class="gform-card">
-          <div class="gform-head">
-            <span class="gform-icon">${icon('send')}</span>
-            <div>
-              <h3>${T.label}은 Google 폼으로 받습니다</h3>
-              <p class="muted">아래 버튼을 누르면 새 탭에서 신청서가 열립니다. 이런 내용을 적게 됩니다.</p>
-            </div>
-          </div>
-          <ul class="gform-list">${items.map((t) => `<li>${icon('check')}${esc(t)}</li>`).join('')}</ul>
-          ${artist ? `<p class="gform-artist">원하는 작곡가: <b>${esc(artist.name)}</b> — 폼에 이 이름을 적어 주세요.</p>` : ''}
-          <a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">${icon('link')}${T.label} 폼 열기</a>
-        </div>`;
+/** 신청 버튼의 href. Google 폼이 있으면 새 탭에서 폼을 바로 열고, 없으면 사이트 신청서로 간다. */
+function requestLink(type) {
+  const url = googleFormUrl(type);
+  if (url) return `href="${esc(url)}" target="_blank" rel="noopener"`;
+  return `href="#/request/${type}"`;
 }
 
 function mountRequestForm() {
@@ -708,6 +697,8 @@ function route() {
   if (!store) return;
   const [r = '', ...rest] = parseHash();
   const a = rest.join('/');
+  const formUrl = r === 'request' && googleFormUrl(REQUEST_TYPES[rest[0]] ? rest[0] : 'production');
+  if (formUrl) return location.replace(formUrl); // 예전 신청 페이지 주소로 들어와도 바로 폼으로 보낸다
   const views = {
     '': viewHome,
     tracks: viewAll,

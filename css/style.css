@@ -81,6 +81,7 @@ code { background: rgba(255, 255, 255, .08); padding: 1px 6px; border-radius: 4p
   background: linear-gradient(135deg, hsl(var(--h, 200) 55% 46%), hsl(calc(var(--h, 200) + 40) 50% 22%));
 }
 .cover-fallback svg { width: 45%; height: 45%; }
+.cover-fallback.theme-art { background: linear-gradient(135deg, hsl(calc(var(--h) + 8) 95% 58%), hsl(calc(var(--h) - 16) 70% 28%)); }
 .cover-empty { background: var(--bg-3); }
 .cover.round { border-radius: 50%; }
 .cover.sm { width: 40px; height: 40px; font-size: 15px; }
@@ -319,10 +320,13 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.6; }
 .request-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
   padding: 24px; border-radius: 12px;
-  background: linear-gradient(120deg, hsl(265 45% 30%), hsl(200 45% 22%));
+  background: linear-gradient(120deg, hsl(24 62% 30%), hsl(8 45% 17%));
 }
 .request-banner h2 { margin: 0 0 6px; }
-.request-banner p.muted { margin: 0; color: rgba(255, 255, 255, .78); max-width: 560px; line-height: 1.6; }
+.request-banner p.muted { margin: 0; color: rgba(255, 255, 255, .85); max-width: 620px; line-height: 1.6; }
+.request-banner .banner-note { margin: 10px 0 0; color: rgba(255, 255, 255, .62); max-width: 620px; font-size: 13px; line-height: 1.6; }
+.request-banner .btn-primary { background: #fff; }
+.request-banner .btn-primary:hover { background: #ffe8d6; }
 .banner-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 .request-page { max-width: 860px; padding-top: 8px; }
@@ -526,15 +530,6 @@ input[type=file].input { padding: 8px; }
 #connectCard .guide { margin-top: 0; }
 #connectCard .guide > p, #connectCard .guide > form { margin-top: 12px; }
 
-/* ---------- 신청: Google 폼 연결 ---------- */
-.gform-card { background: var(--bg-2); border-radius: 12px; padding: 24px; margin-top: 16px; display: grid; gap: 18px; justify-items: start; }
-.gform-head { display: flex; gap: 14px; align-items: flex-start; }
-.gform-head h3 { margin: 2px 0 6px; font-size: 18px; }
-.gform-head p { margin: 0; line-height: 1.6; }
-.gform-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); color: #000; display: grid; place-items: center; flex-shrink: 0; }
-.gform-icon svg { width: 22px; height: 22px; }
-.gform-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.gform-list li { display: flex; align-items: center; gap: 10px; color: #ddd; }
-.gform-list svg { width: 16px; height: 16px; color: var(--accent); }
-.gform-artist { margin: 0; color: var(--muted); }
-.gform-artist b { color: var(--text); }
+
+.usage-note { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 0; padding: 14px 16px; border-radius: 10px; background: rgba(255, 122, 26, .08); border: 1px solid rgba(255, 122, 26, .25); color: #ddd; font-size: 14px; line-height: 1.6; }
+.usage-note svg { width: 18px; height: 18px; color: var(--accent); margin-top: 2px; }

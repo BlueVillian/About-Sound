@@ -1,6 +1,6 @@
 // 사이트 설정: 저장소를 만든 뒤 아래 값을 채워 주세요. (README.md 참고)
 export const CONFIG = {
-  siteName: '작곡 동아리',
+  siteName: 'About Sound',
   siteTagline: '우리가 직접 만든 음악을 들어 보세요',
 
   // 댓글 저장소 (Supabase). 비워 두면 댓글 기능이 꺼진 상태로 표시됩니다.
