@@ -1,1 +1,1310 @@
-[]
+[
+  {
+    "id": "t92c7715ac",
+    "title": "KEY",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/t92c7715ac.mp3",
+    "duration": 50
+  },
+  {
+    "id": "t711d2e95a",
+    "title": "Aboutsound",
+    "artists": [
+      "aa75428c"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/t711d2e95a.mp3",
+    "duration": 71
+  },
+  {
+    "id": "td6c93e9d0",
+    "title": "무제 (2025년 3월)",
+    "artists": [
+      "a8e722ba"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/td6c93e9d0.mp3",
+    "duration": 69
+  },
+  {
+    "id": "tf2624079b",
+    "title": "무제 (2025년 3월)",
+    "artists": [
+      "a0dce6c7"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/tf2624079b.mp3",
+    "duration": 43
+  },
+  {
+    "id": "ta3e820224",
+    "title": "무제 (2025년 3월)",
+    "artists": [
+      "ae87b787"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/ta3e820224.mp3",
+    "duration": 65
+  },
+  {
+    "id": "tc2ef0392f",
+    "title": "무제 (2025년 3월)",
+    "artists": [
+      "a5afbb14"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/tc2ef0392f.mp3",
+    "duration": 80
+  },
+  {
+    "id": "td6dbc161b",
+    "title": "스플라이스",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/td6dbc161b.mp3",
+    "duration": 48
+  },
+  {
+    "id": "t76508ac75",
+    "title": "무제 (2025년 3월)",
+    "artists": [
+      "ab1941f5"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/t76508ac75.mp3",
+    "duration": 108
+  },
+  {
+    "id": "t57d3229f3",
+    "title": "You Can't Take Me Down",
+    "artists": [
+      "ae7347b4"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/t57d3229f3.mp3",
+    "duration": 52
+  },
+  {
+    "id": "t4a6556d28",
+    "title": "무제 (2025년 3월)",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2025,
+    "date": "2025-03-01",
+    "description": "",
+    "audio": "audio/t4a6556d28.mp3",
+    "duration": 67
+  },
+  {
+    "id": "t0d716ad0a",
+    "title": "테크노럽",
+    "artists": [
+      "a12c046d"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "블랙핑크 듣고 감명 받아서 찰리 느낌나게 하드 테크노 컨셉으로 만들어봤습니다",
+    "audio": "audio/t0d716ad0a.mp3",
+    "duration": 85
+  },
+  {
+    "id": "tcdc674c56",
+    "title": "back to the past",
+    "artists": [
+      "a2d5f193"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "chiptune 이라는 키워드를 가지고 만들어보고싶었습니다",
+    "audio": "audio/tcdc674c56.mp3",
+    "duration": 58
+  },
+  {
+    "id": "t63dd8882e",
+    "title": "FingerSnap",
+    "artists": [
+      "a00b0c50"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "핑거 스냅을 넣고 싶어서 만든 곡입니다",
+    "audio": "audio/t63dd8882e.mp3",
+    "duration": 68
+  },
+  {
+    "id": "t5124731c7",
+    "title": "무제 (2025년 8월)",
+    "artists": [
+      "a8e722ba"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "몽환적인 곡을 만들고 싶었슴니다",
+    "audio": "audio/t5124731c7.mp3",
+    "duration": 52
+  },
+  {
+    "id": "t89c990086",
+    "title": "시네마틱",
+    "artists": [
+      "a280e46b"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "영화 같은 음악..? 만들어보고 싶었습니다...",
+    "audio": "audio/t89c990086.mp3",
+    "duration": 81
+  },
+  {
+    "id": "t3ddd4b9c0",
+    "title": "tamagochi",
+    "artists": [
+      "a15a9f91"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "다마고치 컨셉으로 만들어보고 싶었습니당",
+    "audio": "audio/t3ddd4b9c0.mp3",
+    "duration": 64
+  },
+  {
+    "id": "t5b681d067",
+    "title": "life flashed",
+    "artists": [
+      "ae87b787"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "최대한 많은 샘플을 써서 다양한 장르를 섞어보고 싶었습니다.\n(대략 130개정도 씀)",
+    "audio": "audio/t5b681d067.mp3",
+    "duration": 94
+  },
+  {
+    "id": "t67f0651aa",
+    "title": "About Splice",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "스플라이스에 대한 생각을 하며 작업한 곡",
+    "audio": "audio/t67f0651aa.mp3",
+    "duration": 92
+  },
+  {
+    "id": "tad92f20f2",
+    "title": "Sample_46sec",
+    "artists": [
+      "af852b80"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "배건거 써먹어 보려구 열심히 작업했습니다.",
+    "audio": "audio/tad92f20f2.mp3",
+    "duration": 46
+  },
+  {
+    "id": "t06878290b",
+    "title": "Foward",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "주제가 짜집기인 만큼 첫 모임에서 보여드렸던\n피치(음역) 컨트롤, EQ 효과 등을 활용해 보았습니다.\n분위기 좋은 PUB, 자라에서 틀어줄 것 같은 음악을 만들었다",
+    "audio": "audio/t06878290b.mp3",
+    "duration": 105
+  },
+  {
+    "id": "tf021dd425",
+    "title": "Not Noise",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "현장음을 노래에 넣는걸 좋아하는데\n이번에는 무전기 소리를 넣어서 만들어봤습니다",
+    "audio": "audio/tf021dd425.mp3",
+    "duration": 110
+  },
+  {
+    "id": "tbadb7bad8",
+    "title": "무제 (2025년 8월)",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "드리프트펑크스타일이 쓰고 싶었습니닷",
+    "audio": "audio/tbadb7bad8.mp3",
+    "duration": 75
+  },
+  {
+    "id": "t353bf85c6",
+    "title": "clocktower",
+    "artists": [
+      "aacfb9fd"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "메이플스토리 루디브리엄의 시계 타워를 생각하면서 만들었습니다.",
+    "audio": "audio/t353bf85c6.mp3",
+    "duration": 42
+  },
+  {
+    "id": "t240981259",
+    "title": "무제 (2025년 8월)",
+    "artists": [
+      "a0a8397b"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "신나는 분위기를 원했습니다. 하우스 노래를 만들어봤어요!",
+    "audio": "audio/t240981259.mp3",
+    "duration": 33
+  },
+  {
+    "id": "t91e484320",
+    "title": "Glitch",
+    "artists": [
+      "ad0fbc0c"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "하이퍼팝을 만들고싶었던 곡입니다,,! 의식의흐름대로 작업",
+    "audio": "audio/t91e484320.mp3",
+    "duration": 80
+  },
+  {
+    "id": "t9aa238bac",
+    "title": "I Just Wanna Come With You",
+    "artists": [
+      "ae7347b4"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "스플라이스 스택만을 이용해서 평소 즐겨 듣는 음악 스타일로 소리를 조합해봤습니다",
+    "audio": "audio/t9aa238bac.mp3",
+    "duration": 17
+  },
+  {
+    "id": "t1bd6ba524",
+    "title": "소비지",
+    "artists": [
+      "a2df7fda"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "이지리스닝 급하게 제작했습니다 퀄리티",
+    "audio": "audio/t1bd6ba524.mp3",
+    "duration": 73
+  },
+  {
+    "id": "t101f4a698",
+    "title": "In this order",
+    "artists": [
+      "aa75428c"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "최근에 Disorder라는 곡을 즐겨 듣는데 거의 느낌을 베껴서 만들어보았읍니다\n포스트펑크라는 펑크 진행인데 + 우울하고 냉소적인 보컬로 이루어진 장르입미다",
+    "audio": "audio/t101f4a698.mp3",
+    "duration": 122
+  },
+  {
+    "id": "te8953cca5",
+    "title": "SwordAnimation (효과음)",
+    "artists": [
+      "a00b0c50"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "",
+    "audio": "audio/te8953cca5.mp3",
+    "duration": 4
+  },
+  {
+    "id": "tc72297aab",
+    "title": "효과음",
+    "artists": [
+      "aacfb9fd"
+    ],
+    "year": 2025,
+    "date": "2025-08-01",
+    "description": "",
+    "audio": "audio/tc72297aab.mp3",
+    "duration": 5
+  },
+  {
+    "id": "t811338540",
+    "title": "ZEUS (중간 공유)",
+    "artists": [
+      "a12c046d"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "영화 리얼스틸에서 제우스 라는 로봇이 등장하는 씬에 맞춰 만들어보았습니다.",
+    "audio": "audio/t811338540.mp3",
+    "duration": 50
+  },
+  {
+    "id": "t6ff4603dd",
+    "title": "Strangers (중간 공유)",
+    "artists": [
+      "a00b0c50"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "영화 완벽한 타인에서 휴대폰에 오는 모든 내용을 공유하는 게임이 시작되고, 서로 눈치를 보기 시작하는 분위기를 표현해 보았습니다",
+    "audio": "audio/t6ff4603dd.mp3",
+    "duration": 21
+  },
+  {
+    "id": "tc9e6b1d9a",
+    "title": "이퀄리브리엄 (중간 공유)",
+    "artists": [
+      "a2d5f193"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "",
+    "audio": "audio/tc9e6b1d9a.mp3",
+    "duration": 29
+  },
+  {
+    "id": "t1a1a245c8",
+    "title": "Blade Runner (중간 공유)",
+    "artists": [
+      "ae87b787"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "사이버펑크 느낌으로 제작해보고 있다.",
+    "audio": "audio/t1a1a245c8.mp3",
+    "duration": 47
+  },
+  {
+    "id": "t142a1b585",
+    "title": "중세 (중간 공유)",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "영화는 아니지만 스트롱홀드라는 중세게임에서 영감을 받아서 만들고 있습니다",
+    "audio": "audio/t142a1b585.mp3",
+    "duration": 24
+  },
+  {
+    "id": "t567dd62ca",
+    "title": "Weathering with You (중간 공유)",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "날씨의아이의 포스터를 보고 만들었습니다. 내리쬐는 햇살 느낌의 콰이어를 삽입하여 인트로를 만들었습니다.\n뒷 부분은 멜로디가 있는 엔딩 느낌으로 연출 예정입니다.",
+    "audio": "audio/t567dd62ca.mp3",
+    "duration": 31
+  },
+  {
+    "id": "td983e0752",
+    "title": "freedom (중간 공유)",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "프리가이를 생각하며 만들었습니다. 반복되는 NPC생활에서 벗어나 자유를 얻는 기분을 음악에 담아보았습니다.",
+    "audio": "audio/td983e0752.mp3",
+    "duration": 32
+  },
+  {
+    "id": "te7108f749",
+    "title": "kodama (중간 공유)",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "",
+    "audio": "audio/te7108f749.mp3",
+    "duration": 61
+  },
+  {
+    "id": "t4f91716f8",
+    "title": "TapDance (중간 공유)",
+    "artists": [
+      "aacfb9fd"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "락과 발레과 공존하는 혼란스러운 영국소년의 모습을 재즈로 표현해보면 어떨까 하는 아이디어에서 만들어보았습니다.",
+    "audio": "audio/t4f91716f8.mp3",
+    "duration": 30
+  },
+  {
+    "id": "t6fd64b362",
+    "title": "2144NeoSeoul (중간 공유)",
+    "artists": [
+      "ae7347b4"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "<클라우드 아틀라스>에서 주인공 두 명이 2144년 네오 서울을 위에서 내려다봤을 때 이런 느낌이었을 것 같음.\n원래 영화에 들어가는 사운드트랙의 멜로디를 이용했음",
+    "audio": "audio/t6fd64b362.mp3",
+    "duration": 52
+  },
+  {
+    "id": "tcc6371329",
+    "title": "Lily Chou-Chou (중간 공유)",
+    "artists": [
+      "aa75428c"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "영화 인트로에 주인공이 풀밭에서 이어폰을 들으며 서서 바람을 맞는 모습이 나오는데\n그 부분을 생각하며 만들었읍니다 원래 영화는 더 우울하고 살짝 기괴한데\n풀 버전에서 반영할 예정입니다 (아직 제대로된 이펙터는 안들어가있습니다)",
+    "audio": "audio/tcc6371329.mp3",
+    "duration": 46
+  },
+  {
+    "id": "t23d32c3e6",
+    "title": "배트맨 (중간 공유)",
+    "artists": [
+      "a0a8397b"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "배트맨 영화 ost에 전체적인 분위기를 따라가면서 혼란스러운 테마를 만들어보고 싶습니다",
+    "audio": "audio/t23d32c3e6.mp3",
+    "duration": 46
+  },
+  {
+    "id": "td18ba15a3",
+    "title": "인셉션 (중간 공유)",
+    "artists": [
+      "ad0fbc0c"
+    ],
+    "year": 2025,
+    "date": "2025-09-01",
+    "description": "",
+    "audio": "audio/td18ba15a3.mp3",
+    "duration": 32
+  },
+  {
+    "id": "t56cb1752c",
+    "title": "Rebel of the Pixel",
+    "artists": [
+      "a12c046d"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "트론: 아레스' 영화를 보고 픽셀로 이루어진 존재들이 반란을 일으키는 장면을 상상하며 만들어보았습니다.",
+    "audio": "audio/t56cb1752c.mp3",
+    "duration": 58
+  },
+  {
+    "id": "tc945af7c7",
+    "title": "이퀄리브리엄",
+    "artists": [
+      "a2d5f193"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "이퀄리브리엄에서 존 프레스턴이 휘몰아치는 여러 감정을 복합적으로 표현하고싶었는데...\n분위기를 자연스럽게 전환시키는 것도 어려워서 괴작이 탄생한 것 같습니다.\n가상악기를 끝끝내 넣지못해서 제가 상상하는 드럼소리와  비슷한 소리를 splice에서 찾아 썼습니다ㅠㅠ..",
+    "audio": "audio/tc945af7c7.mp3",
+    "duration": 55
+  },
+  {
+    "id": "tab11596d9",
+    "title": "Strangers",
+    "artists": [
+      "a00b0c50"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "영화 완벽한 타인의 서로 눈치 보기 시작하는 상황을 표현해 보았습니다. 와인 잔이 깨지는 소리 이후로 분위기가 더 고조되는 느낌을 주고 싶었는데 어렵네요.",
+    "audio": "audio/tab11596d9.mp3",
+    "duration": 42
+  },
+  {
+    "id": "t777e604cd",
+    "title": "The Road",
+    "artists": [
+      "a8e722ba"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "세상이 멸망한 뒤의 고요한 세상을 첼로 솔로와 오케스트라로 표현해보았습니다.",
+    "audio": "audio/t777e604cd.mp3",
+    "duration": 167
+  },
+  {
+    "id": "tedcc4605e",
+    "title": "프란시스하",
+    "artists": [
+      "a15a9f91"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "영화 프란시스 하에서 거리를 뒤어가는 장면과 영화 전반적으로 '응???'싶게 느껴지는 주인공의 불안감 이것저것 떠올리면서 만들어보았습니다. 미디 어려워요!!! ㅠㅠ",
+    "audio": "audio/tedcc4605e.mp3",
+    "duration": 61
+  },
+  {
+    "id": "t03e762f4a",
+    "title": "블루자이언트",
+    "artists": [
+      "ae87b787"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "블루자이언트의 음악 감동 Hiromi Uehara의 스타일을 따라해보았읍니다",
+    "audio": "audio/t03e762f4a.mp3",
+    "duration": 48
+  },
+  {
+    "id": "tbea9073a2",
+    "title": "중세2차",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "저번과 마찬가지로 스트롱홀드라는 게임의 중세풍 느낌을 내려고 했습니다.\n원래는 만돌린을 넣고 싶어서 이것저것 하다가 잘 안돼서 비슷한 소리를 좀 찾느라 좀 오래 걸렸네요,",
+    "audio": "audio/tbea9073a2.mp3",
+    "duration": 55
+  },
+  {
+    "id": "tc7f9f9a98",
+    "title": "In Time이 였던 것",
+    "artists": [
+      "af852b80"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "원래 가상악기만 넣어서 완성시키려고 했는데 원하는 사운드가 안나와서\n음원이나 가상악기를 넣다가 빼고 바꾸고 하다보니까 중간과정의 흔적과 느낌과 사라졌어요...",
+    "audio": "audio/tc7f9f9a98.mp3",
+    "duration": 88
+  },
+  {
+    "id": "t44058741f",
+    "title": "파드마바티(Padmavati)",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "영화 파드마바티(Padmavati)에 영감을 받아 제작 했습니다. 인도, 힌두의 느낌을 내려\n에스닉한 멜로디와 콰이어를 화려하게 연출 했습니다.",
+    "audio": "audio/t44058741f.mp3",
+    "duration": 192
+  },
+  {
+    "id": "t81dabde41",
+    "title": "Freedom",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "프리가이를 생각하며 만들었습니다. 반복되는 NPC생활에서 벗어나 자유를 얻는 기분을 음악에 담아보았습니다.",
+    "audio": "audio/t81dabde41.mp3",
+    "duration": 68
+  },
+  {
+    "id": "t294962a72",
+    "title": "레제",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "레제를 보고 마지막 즈음에 기차길에서 카페로 돌아가는 길을 상상하며 씀. ㅠㅠ",
+    "audio": "audio/t294962a72.mp3",
+    "duration": 79
+  },
+  {
+    "id": "taf6163f57",
+    "title": "TapJazz",
+    "artists": [
+      "aacfb9fd"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "빌리 에일리엇에서 아버지와 발레 선생님의 갈등 때문에 빌리가 탭댄스와 발레를 섞어서 추는 모습을 참고하여 제작... 하고 싶었습니다.",
+    "audio": "audio/taf6163f57.mp3",
+    "duration": 20
+  },
+  {
+    "id": "tbe744ebba",
+    "title": "원배틀애프터어나더 이었습니다",
+    "artists": [
+      "ab1941f5"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "원래 컨셉: 영화에서 보면 오르막 내리막이 반복해서 나타나는 자동차 추격씬이 있다. 백미러를 통해 차가 나타났다가, 없어졌다가 하는 그런 느낌의 추격씬 노래를 만들고 싶었다.\n결과물: 뭔가 그냥 현악기와 퍼커션과 목관악기 선율 덩어리가 나옴",
+    "audio": "audio/tbe744ebba.mp3",
+    "duration": 75
+  },
+  {
+    "id": "t31f7b8441",
+    "title": "배트맨",
+    "artists": [
+      "a0a8397b"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "",
+    "audio": "audio/t31f7b8441.mp3",
+    "duration": 105
+  },
+  {
+    "id": "t1e792cc31",
+    "title": "Seeing Neo Seoul",
+    "artists": [
+      "ae7347b4"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "해주와 손미는 2144년 네오서울에서 적에게 쫓기기만 하는데, 만일 잠시 앉아서 내려다보며 구경할 시간이 있었으면 어땠을까? 하는 생각에서 만든 노래입니다. 주 멜로디는 실제 클라우드아틀라스의 메인 OST를 썼습니다. 서로에 대해 자꾸 미끄러지는 마음을 미끄러지는 음으로 표현했고, 또렷하지 않은 화음을 넣어서 사실은 불안한 도망자 신세임을 나타내고 싶었습니다.",
+    "audio": "audio/t1e792cc31.mp3",
+    "duration": 52
+  },
+  {
+    "id": "t781367a07",
+    "title": "Lily Chou-Chou",
+    "artists": [
+      "aa75428c"
+    ],
+    "year": 2025,
+    "date": "2025-10-01",
+    "description": "",
+    "audio": "audio/t781367a07.mp3",
+    "duration": 49
+  },
+  {
+    "id": "ta5116228b",
+    "title": "hide-and-seek (중간 공유)",
+    "artists": [
+      "a00b0c50"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "크리스마스와 함께 찾아온 불청객과 목숨을 건 숨바꼭질 시간을 곡으로 표현해 보았습니다. 최종 공유에서는 다양한 악기를 활용하여 절정-결말까지 담을 예정입니다!",
+    "audio": "audio/ta5116228b.mp3",
+    "duration": 23
+  },
+  {
+    "id": "t89c7318a4",
+    "title": "WickedTown (중간 공유)",
+    "artists": [
+      "a15a9f91"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "뭔가 수상한 일이 일어날것 같은 크리스마스 전날 밤 마을 분위기같은걸 만들어 보고 싶어서 이것저것 해보고 있습니다...! 크리스마스의 악몽을 먼저 떠올리긴 했는데 으스스 하기 보단 애들의 터무니없는 장난 느낌을 더 표현하려 노력중입니다..... (중간공유 맞죠..? 10초인데ㅋㅋ큐ㅠㅠㅠㅠ)",
+    "audio": "audio/t89c7318a4.mp3",
+    "duration": 10
+  },
+  {
+    "id": "t557fd5447",
+    "title": "BreezyStars (중간 공유)",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "겨울 느낌의 곡을 위한 멜로디를 구상해봤습니다. 좀 더 발전시켜보려 합니다",
+    "audio": "audio/t557fd5447.mp3",
+    "duration": 16
+  },
+  {
+    "id": "tdec878c39",
+    "title": "SnowBlossom (중간 공유)",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "흰 눈과 함께 휘날리는 벚꽃을 연상하며 작곡해 보았습니다. 최종공유에선 겨울의 느낌을 더 낼 수 있는 퍼커션을 추가하고,\n피아노 에디팅을 세심히 해보려고 합니닷!",
+    "audio": "audio/tdec878c39.mp3",
+    "duration": 122
+  },
+  {
+    "id": "t34ab68c2a",
+    "title": "스키장 (중간 공유)",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "스키장 가고싶은 마음을 담아서 만들었습니다.",
+    "audio": "audio/t34ab68c2a.mp3",
+    "duration": 22
+  },
+  {
+    "id": "ta8a33a51b",
+    "title": "fireplace (중간 공유)",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "겨울에 벽난로 앞에서 불멍할 것 같은 편안한 느낌의 재즈를 만들려고 합니다~",
+    "audio": "audio/ta8a33a51b.mp3",
+    "duration": 51
+  },
+  {
+    "id": "t2b72f4d12",
+    "title": "큐트리스마스 캐롤 (중간 공유)",
+    "artists": [
+      "ab1941f5"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "캐롤 만들줄 잘 몰라서 그냥 이런 멜로디 넣어야지 생각하고만 있다가 더 꾸물거리면 못할 것 같아서 멜로디 잊어버리기전에 코드만 넣고 만들어봤습니다",
+    "audio": "audio/t2b72f4d12.mp3",
+    "duration": 17
+  },
+  {
+    "id": "tafcae5cbb",
+    "title": "무제 (중간 공유)",
+    "artists": [
+      "a0a8397b"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "크리스마스 분위기를 하이퍼팝로 하면 좋겠다 했는데 2시간 정도 급조해서 만들다 보니 잘 안나왔다 신나는걸로 하고싶었는데",
+    "audio": "audio/tafcae5cbb.mp3",
+    "duration": 18
+  },
+  {
+    "id": "tad498e4c6",
+    "title": "Jingle Rave (중간 공유)",
+    "artists": [
+      "aa75428c"
+    ],
+    "year": 2025,
+    "date": "2025-11-01",
+    "description": "최근에 시스템 서울이라는 아티스트가 유명한 곡 샘플링으로 하이퍼팝 앨범을 만들어서 냈는데,\n캐롤 샘플링으로 하이퍼팝을 만들면 어떨까 해서 구상해보았습니다. (일단은 AI로..)",
+    "audio": "audio/tad498e4c6.mp3",
+    "duration": 33
+  },
+  {
+    "id": "t2e49629cc",
+    "title": "토토로와 함께 겨울을",
+    "artists": [
+      "a12c046d"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "토토로 ost 멜로디를 활용해서 해보았어요. 1부는 오케스트라 파트, 2부는 전자음악 파트로 나눠서 했습니다.",
+    "audio": "audio/t2e49629cc.mp3",
+    "duration": 132
+  },
+  {
+    "id": "t9dae99880",
+    "title": "외로운 겨울",
+    "artists": [
+      "a2d5f193"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/t9dae99880.mp3",
+    "duration": 45
+  },
+  {
+    "id": "t3315c298e",
+    "title": "hide-and-seek",
+    "artists": [
+      "a00b0c50"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/t3315c298e.mp3",
+    "duration": 67
+  },
+  {
+    "id": "tcfb201c1b",
+    "title": "무제 (2025년 12월)",
+    "artists": [
+      "ae87b787"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/tcfb201c1b.mp3",
+    "duration": 63
+  },
+  {
+    "id": "tb1af9f98a",
+    "title": "BreezyStars 2차",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/tb1af9f98a.mp3",
+    "duration": 31
+  },
+  {
+    "id": "t7151e8921",
+    "title": "크리스마스 추억",
+    "artists": [
+      "af852b80"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/t7151e8921.mp3",
+    "duration": 63
+  },
+  {
+    "id": "t63f79c897",
+    "title": "SnowBlossom",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/t63f79c897.mp3",
+    "duration": 122
+  },
+  {
+    "id": "t58a1ea97b",
+    "title": "Snow Park",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "눈이 오는 마을의 배경의 음악같이 만들어보았습니다.",
+    "audio": "audio/t58a1ea97b.mp3",
+    "duration": 54
+  },
+  {
+    "id": "td7a8394de",
+    "title": "fireplace",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/td7a8394de.mp3",
+    "duration": 75
+  },
+  {
+    "id": "td71a7758a",
+    "title": "큐트리스마스 캐롤",
+    "artists": [
+      "ab1941f5"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "저번 주에 올린 멜로디에서 이제 좀 더 추가하려고 가상악기 이것저것 찾던 도중... 일반 피아노랑은 안 어울리는 것을 깨닫고 아 어쩌지 신스 막 다 뒤져보다가 어 디피로 해볼까? 했는데 생각보다 귀여운 느낌(?) 이 잘 살아서 계속 해보았습니다.",
+    "audio": "audio/td71a7758a.mp3",
+    "duration": 84
+  },
+  {
+    "id": "t5ef3dac64",
+    "title": "Caramel Carol",
+    "artists": [
+      "ad0fbc0c"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/t5ef3dac64.mp3",
+    "duration": 67
+  },
+  {
+    "id": "te6e23c47b",
+    "title": "징DM",
+    "artists": [
+      "a2df7fda"
+    ],
+    "year": 2025,
+    "date": "2025-12-01",
+    "description": "",
+    "audio": "audio/te6e23c47b.mp3",
+    "duration": 60
+  },
+  {
+    "id": "t941477bf3",
+    "title": "붉은말 (중간 공유)",
+    "artists": [
+      "a12c046d"
+    ],
+    "year": 2026,
+    "date": "2026-03-01",
+    "description": "올해가 붉은 말의 해이므로 말이 달리기를 시작하는 모습을 상상하며 만들어보았습니다.!",
+    "audio": "audio/t941477bf3.mp3",
+    "duration": 28
+  },
+  {
+    "id": "tbcd91ade6",
+    "title": "봄 산책",
+    "artists": [
+      "ae87b787"
+    ],
+    "year": 2026,
+    "date": "2026-03-01",
+    "description": "봄 산책을 하는 기분을 내보았읍니다",
+    "audio": "audio/tbcd91ade6.mp3",
+    "duration": 48
+  },
+  {
+    "id": "tdb62213a5",
+    "title": "birdstart",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2026,
+    "date": "2026-03-01",
+    "description": "새로운 기운을 담은 멜로디를 주제로 작곡해보았습니다",
+    "audio": "audio/tdb62213a5.mp3",
+    "duration": 50
+  },
+  {
+    "id": "t0a56a9724",
+    "title": "Step",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2026,
+    "date": "2026-03-01",
+    "description": "새로운 맛있는 음식! 새로운 여행지! 등등.. 새로운 것을 하기 전 설레는 마음을 몽글몽글한 사운드로 표현했습니다",
+    "audio": "audio/t0a56a9724.mp3",
+    "duration": 28
+  },
+  {
+    "id": "t6a73f0a7e",
+    "title": "새출발",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2026,
+    "date": "2026-03-01",
+    "description": "새로운 시작의 설레는 마음을 담아서 만들었습니다",
+    "audio": "audio/t6a73f0a7e.mp3",
+    "duration": 65
+  },
+  {
+    "id": "tc2f9526ef",
+    "title": "starlight",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2026,
+    "date": "2026-03-01",
+    "description": "약간 저녁에 들을 것 같은 감성으로 로파이를 가져와보았습니다,,마음을 다잡는 칠아웃 타임 느낌~",
+    "audio": "audio/tc2f9526ef.mp3",
+    "duration": 70
+  },
+  {
+    "id": "t6daf0260e",
+    "title": "Restart",
+    "artists": [
+      "ad0fbc0c"
+    ],
+    "year": 2026,
+    "date": "2026-03-01",
+    "description": "‘새로운 시작’이라는 주제에 맞게, 평소 해보고 싶었던 UK Garage 장르에 도전해봤습니다.",
+    "audio": "audio/t6daf0260e.mp3",
+    "duration": 54
+  },
+  {
+    "id": "t1ea2dac42",
+    "title": "무제 (2026년 4월)",
+    "artists": [
+      "a12c046d"
+    ],
+    "year": 2026,
+    "date": "2026-04-01",
+    "description": "",
+    "audio": "audio/t1ea2dac42.mp3",
+    "duration": 59
+  },
+  {
+    "id": "t857abc1e9",
+    "title": "SpaceY",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2026,
+    "date": "2026-04-01",
+    "description": "스텔라리스 OST에서 영감을 받아서 우주적인 테마로 제작해보았습니다. suno를 활용해 음원을 얻어 Cubase에서 편집하였습니다",
+    "audio": "audio/t857abc1e9.mp3",
+    "duration": 101
+  },
+  {
+    "id": "t1cf36c727",
+    "title": "인터스텔라",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2026,
+    "date": "2026-04-01",
+    "description": "인터스텔라 포스터를 보고 제작 했습니다.  루프성 신스와 시계 초침 소리가 특징입니다.",
+    "audio": "audio/t1cf36c727.mp3",
+    "duration": 121
+  },
+  {
+    "id": "tf26291f73",
+    "title": "DNB",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2026,
+    "date": "2026-04-01",
+    "description": "suno로 맘에 들게 뽑힌 컨셉을 카피한 작업물입니다~ 신스 공부용!",
+    "audio": "audio/tf26291f73.mp3",
+    "duration": 193
+  },
+  {
+    "id": "ta19b005bd",
+    "title": "Neon",
+    "artists": [
+      "ad0fbc0c"
+    ],
+    "year": 2026,
+    "date": "2026-04-01",
+    "description": "",
+    "audio": "audio/ta19b005bd.mp3",
+    "duration": 76
+  },
+  {
+    "id": "t09c7dc168",
+    "title": "MST",
+    "artists": [
+      "a12c046d"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/t09c7dc168.mp3",
+    "duration": 187
+  },
+  {
+    "id": "t0a24c0243",
+    "title": "Ritual of the Final Strike",
+    "artists": [
+      "aba0a178"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/t0a24c0243.mp3",
+    "duration": 214
+  },
+  {
+    "id": "te21570638",
+    "title": "kawaii",
+    "artists": [
+      "a19f766a"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/te21570638.mp3",
+    "duration": 87
+  },
+  {
+    "id": "t3fd43739e",
+    "title": "봄",
+    "artists": [
+      "aac99e34"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/t3fd43739e.mp3",
+    "duration": 75
+  },
+  {
+    "id": "t9e4fd9f68",
+    "title": "게임필드+전투",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/t9e4fd9f68.mp3",
+    "duration": 170
+  },
+  {
+    "id": "t144385e4b",
+    "title": "어바웃사운드 주제곡",
+    "artists": [
+      "a03da333"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/t144385e4b.mp3",
+    "duration": 76
+  },
+  {
+    "id": "tf303d7c37",
+    "title": "Yuma",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/tf303d7c37.mp3",
+    "duration": 167
+  },
+  {
+    "id": "t6827c4807",
+    "title": "무제 (2026년 8월 과제)",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/t6827c4807.mp3",
+    "duration": 223
+  },
+  {
+    "id": "tc8f5a7b22",
+    "title": "Suno 써보기 1",
+    "artists": [
+      "ab1941f5"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/tc8f5a7b22.mp3",
+    "duration": 87
+  },
+  {
+    "id": "te456aeefe",
+    "title": "Christmas",
+    "artists": [
+      "a12c046d"
+    ],
+    "year": 2026,
+    "date": "2026-10-01",
+    "description": "",
+    "audio": "audio/te456aeefe.mp3",
+    "duration": 124
+  },
+  {
+    "id": "t98b2cbd18",
+    "title": "Crushmino Main Theme",
+    "artists": [
+      "ae87b787"
+    ],
+    "year": 2026,
+    "date": "2026-10-01",
+    "description": "",
+    "audio": "audio/t98b2cbd18.mp3",
+    "duration": 225
+  },
+  {
+    "id": "t5909b4373",
+    "title": "무제 (2026년 11월 과제)",
+    "artists": [
+      "a19f766a"
+    ],
+    "year": 2026,
+    "date": "2026-10-01",
+    "description": "",
+    "audio": "audio/t5909b4373.mp3",
+    "duration": 126
+  },
+  {
+    "id": "t51019e37f",
+    "title": "웅장",
+    "artists": [
+      "aeb99695"
+    ],
+    "year": 2026,
+    "date": "2026-10-01",
+    "description": "",
+    "audio": "audio/t51019e37f.mp3",
+    "duration": 99
+  },
+  {
+    "id": "t29248095b",
+    "title": "Stay Close",
+    "artists": [
+      "a4b3d6d1"
+    ],
+    "year": 2026,
+    "date": "2026-10-01",
+    "description": "",
+    "audio": "audio/t29248095b.mp3",
+    "duration": 46
+  },
+  {
+    "id": "t51df8d83f",
+    "title": "Sunday",
+    "artists": [
+      "ad0fbc0c"
+    ],
+    "year": 2026,
+    "date": "2026-10-01",
+    "description": "",
+    "audio": "audio/t51df8d83f.mp3",
+    "duration": 208
+  },
+  {
+    "id": "t6e1ba77a9",
+    "title": "Christmas",
+    "artists": [
+      "a21ec7ff"
+    ],
+    "year": 2026,
+    "date": "2026-10-01",
+    "description": "",
+    "audio": "audio/t6e1ba77a9.mp3",
+    "duration": 49
+  },
+  {
+    "id": "tb2af1125e",
+    "title": "마법소녀",
+    "artists": [
+      "ad0fbc0c"
+    ],
+    "year": 2026,
+    "date": "2026-09-01",
+    "description": "",
+    "audio": "audio/tb2af1125e.mp3",
+    "duration": 97
+  }
+]
