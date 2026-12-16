@@ -233,7 +233,7 @@ function viewAll() {
   return page(
     140,
     pageHeader({
-      art: `<div class="cover cover-fallback xl" style="--h:140">${icon('music')}</div>`,
+      art: `<div class="cover cover-fallback xl" style="--h:25">${icon('music')}</div>`,
       eyebrow: '모음',
       title: '전체 곡',
       meta: `${esc(CONFIG.siteName)}<span class="dot"></span>곡 ${store.tracks.length}개${total ? `<span class="dot"></span>${fmtTime(total)}` : ''}`,
@@ -403,6 +403,7 @@ function viewRequest(type, artistId) {
   if (!REQUEST_TYPES[type]) type = 'production';
   const T = REQUEST_TYPES[type];
   const artist = artistId ? store.artist(artistId) : null;
+  const formUrl = googleFormUrl(type);
   const typeCards = Object.entries(REQUEST_TYPES)
     .map(
       ([k, v]) => `
@@ -428,7 +429,9 @@ function viewRequest(type, artistId) {
       `<div class="page-under"><div class="page-body request-page">
         <div class="type-cards" role="tablist" aria-label="신청 유형">${typeCards}</div>
         ${
-          supabaseEnabled()
+          formUrl
+            ? googleFormCard(type, formUrl, artist)
+            : supabaseEnabled()
             ? `
         <form class="request-form form-grid" id="requestForm" novalidate>
           <input type="hidden" name="type" value="${type}">
@@ -453,10 +456,50 @@ function viewRequest(type, artistId) {
           <label class="check span2"><input type="checkbox" name="agree" required> 신청 처리와 답변을 위해 이름과 이메일을 수집하는 데 동의합니다. (처리가 끝나면 삭제합니다)</label>
           <div class="span2 row"><button class="btn btn-primary" type="submit">${icon('send')}신청서 보내기</button><span class="status" id="reqStatus"></span></div>
         </form>`
-            : `<p class="notice">신청 기능이 아직 설정되지 않았습니다. 관리자가 <code>js/config.js</code>에 Supabase 정보를 입력하면 신청서를 받을 수 있습니다.</p>`
+            : `<p class="notice">신청 기능이 아직 설정되지 않았습니다. 관리자가 <code>js/config.js</code>에 Google 폼 주소나 Supabase 정보를 입력하면 신청서를 받을 수 있습니다.</p>`
         }
       </div></div>`,
   );
+}
+
+/** config.js 의 requestForms 에 들어 있는 Google 폼 주소. 형식이 맞지 않으면 null. */
+function googleFormUrl(type) {
+  const raw = String(CONFIG.requestForms?.[type] || '').trim();
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    const ok =
+      u.protocol === 'https:' &&
+      (u.hostname === 'forms.gle' || (u.hostname === 'docs.google.com' && u.pathname.startsWith('/forms/')));
+    return ok ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function googleFormCard(type, url, artist) {
+  const T = REQUEST_TYPES[type];
+  const items = [
+    T.subject,
+    '신청자 / 팀 이름과 답변받을 이메일',
+    '원하는 작곡가 (있다면)',
+    T.yt,
+    T.message,
+    ...(type === 'production' ? ['희망 일정 (있다면)'] : []),
+  ];
+  return `
+        <div class="gform-card">
+          <div class="gform-head">
+            <span class="gform-icon">${icon('send')}</span>
+            <div>
+              <h3>${T.label}은 Google 폼으로 받습니다</h3>
+              <p class="muted">아래 버튼을 누르면 새 탭에서 신청서가 열립니다. 이런 내용을 적게 됩니다.</p>
+            </div>
+          </div>
+          <ul class="gform-list">${items.map((t) => `<li>${icon('check')}${esc(t)}</li>`).join('')}</ul>
+          ${artist ? `<p class="gform-artist">원하는 작곡가: <b>${esc(artist.name)}</b> — 폼에 이 이름을 적어 주세요.</p>` : ''}
+          <a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">${icon('link')}${T.label} 폼 열기</a>
+        </div>`;
 }
 
 function mountRequestForm() {

@@ -8,8 +8,8 @@
   --muted: #b3b3b3;
   --subtle: #7a7a7a;
   --line: rgba(255, 255, 255, 0.1);
-  --accent: #1ed760;
-  --accent-hover: #3be477;
+  --accent: #ff7a1a;
+  --accent-hover: #ff9442;
   --danger: #f3727f;
   --radius: 8px;
   --topbar: 64px;
@@ -333,7 +333,7 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.6; }
   transition: background .15s, border-color .15s;
 }
 .type-card:hover { background: var(--bg-4); }
-.type-card.on { border-color: var(--accent); background: rgba(30, 215, 96, .08); }
+.type-card.on { border-color: var(--accent); background: rgba(255, 122, 26, .08); }
 .type-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(255, 255, 255, .08); display: grid; place-items: center; flex-shrink: 0; }
 .type-icon svg { width: 24px; height: 24px; }
 .type-card.on .type-icon { background: var(--accent); color: #000; }
@@ -506,7 +506,7 @@ input[type=file].input { padding: 8px; }
 .help { font-size: 13px; color: var(--subtle); line-height: 1.6; font-weight: 400; }
 .preview { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 400; }
 .preview img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; }
-.connected { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: rgba(30, 215, 96, .1); border: 1px solid rgba(30, 215, 96, .3); border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
+.connected { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: rgba(255, 122, 26, .1); border: 1px solid rgba(255, 122, 26, .3); border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
 .admin-list { display: grid; gap: 4px; margin-top: 12px; }
 .admin-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px; border-radius: 6px; }
 .admin-item:hover { background: var(--bg-3); }
@@ -525,3 +525,16 @@ input[type=file].input { padding: 8px; }
 /* 운영자 연결 영역: 접힌 상태에서는 제목 줄만 보인다 */
 #connectCard .guide { margin-top: 0; }
 #connectCard .guide > p, #connectCard .guide > form { margin-top: 12px; }
+
+/* ---------- 신청: Google 폼 연결 ---------- */
+.gform-card { background: var(--bg-2); border-radius: 12px; padding: 24px; margin-top: 16px; display: grid; gap: 18px; justify-items: start; }
+.gform-head { display: flex; gap: 14px; align-items: flex-start; }
+.gform-head h3 { margin: 2px 0 6px; font-size: 18px; }
+.gform-head p { margin: 0; line-height: 1.6; }
+.gform-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); color: #000; display: grid; place-items: center; flex-shrink: 0; }
+.gform-icon svg { width: 22px; height: 22px; }
+.gform-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gform-list li { display: flex; align-items: center; gap: 10px; color: #ddd; }
+.gform-list svg { width: 16px; height: 16px; color: var(--accent); }
+.gform-artist { margin: 0; color: var(--muted); }
+.gform-artist b { color: var(--text); }
